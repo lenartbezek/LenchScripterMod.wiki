@@ -8,4 +8,4 @@ Examples:
 
 `simple rope + winch 3`
 
-It is printed into the console every time you hover your cursor over a block in build mode.
+To view a blocks ID, press LeftShift while pointing at it to print it into console.
