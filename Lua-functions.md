@@ -13,23 +13,32 @@ Used to toggle various block properties.
 
 `besiege.setToggleMode("FLYING SPIRAL 3", "REVERSE", true)`
 
+More information on property identifiers [here](https://github.com/lench4991/BesiegeScripterMod/wiki/Property-identifiers).
+
 ### setSliderValue(string blockId, string toggleName, float value)
 Used to set slider value of various block properties.
 Can be set over the limits of maximum and minimum slider values.
 
 `besiege.setSliderValue("FLYING SPIRAL 3", "FLYING SPEED", 3.4)`
 
+More information on property identifiers [here](https://github.com/lench4991/BesiegeScripterMod/wiki/Property-identifiers).
+
 ### getToggleMode(string blockId, string toggleName)
 Used to get the toggle value of various block properties.
 Throws an exception if the property is not found.
 
 `is_automatic = besiege.setToggleMode("FLYING SPIRAL 3", "AUTOMATIC")`
+
+More information on property identifiers [here](https://github.com/lench4991/BesiegeScripterMod/wiki/Property-identifiers).
+
 ### getSliderValue(string blockId, string toggleName)
 
 Used to get the slider value of various block properties.
 Throws an exception if the property is not found.
 
 `range = besiege.getSliderValue("FLAMETHROWER 2", "RANGE")`
+
+More information on property identifiers [here](https://github.com/lench4991/BesiegeScripterMod/wiki/Property-identifiers).
 
 ### Position functions
 Return the coordinates of the block. Default argument is starting block.
