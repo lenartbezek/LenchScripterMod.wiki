@@ -29,7 +29,7 @@ Throws an exception if the property is not found.
 Used to get the slider value of various block properties.
 Throws an exception if the property is not found.
 
-`range = getSliderValue("FLAMETHROWER 2", "RANGE")`
+`range = besiege.getSliderValue("FLAMETHROWER 2", "RANGE")`
 
 ### Position functions
 Return the coordinates of the block. Default argument is starting block.
