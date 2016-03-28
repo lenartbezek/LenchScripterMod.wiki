@@ -24,5 +24,5 @@ Incomplete table of blocks and their properties:
 | WATER CANNON        | HOLD TO SHOOT                            | POWER                                     |
 | ROCKET              |                                          | FLIGHT DURATION<br> THRUST<br> EXPLOSIVE CHARGE |
 | FLYING SPIRAL       | AUTOMATIC<br> TOGGLE MODE<br> REVERSE    | FLYING SPEED                              |
-| BALLOON             |                                          | BUOYANCY<br> STRING LENGHT                |
+| BALLOON             |                                          | BUOYANCY<br> STRING LENGTH                |
 | BALLAST             |                                          | MASS                                      |
