@@ -4,8 +4,8 @@ Examples:
 
 `STARTING BLOCK 1`
 
-`FLAMETHROWER 17`
+`fLaMeTHRoweR 17`
 
-`SIMPLE ROPE + WINCH 3`
+`simple rope + winch 3`
 
 It is printed into the console every time you hover your cursor over a block in build mode.
