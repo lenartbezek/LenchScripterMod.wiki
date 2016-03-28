@@ -78,3 +78,7 @@ Returns the directed yaw angle in degrees, ranging from -180 to 180.
 Returns the angular velocity vector of the blocks rigidbody. Default argument is starting block.
 
 `wheel_z_velocity = besiege.getAngularZ("WHEEL 7")`
+
+### getRaycastHit()
+
+Returns the point where mouse cursor is pointing in a form of a xyz vector.
