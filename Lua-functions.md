@@ -17,7 +17,7 @@ Used to toggle various block properties.
 
 More information on property identifiers [here](https://github.com/lench4991/BesiegeScripterMod/wiki/Property-identifiers).
 
-### setSliderValue(string blockId, string toggleName, float value)
+### setSliderValue(string blockId, string sliderName, float value)
 Used to set slider value of various block properties.
 Can be set over the limits of maximum and minimum slider values.
 
@@ -33,7 +33,7 @@ Throws an exception if the property is not found.
 
 More information on property identifiers [here](https://github.com/lench4991/BesiegeScripterMod/wiki/Property-identifiers).
 
-### getSliderValue(string blockId, string toggleName)
+### getSliderValue(string blockId, string sliderName)
 
 Used to get the slider value of various block properties.
 Throws an exception if the property is not found.
