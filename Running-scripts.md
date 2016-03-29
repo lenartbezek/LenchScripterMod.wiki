@@ -19,8 +19,8 @@ speed = 0
 function onUpdate()
 	-- updates the speed on every frame
 	besiege:setSliderValue(wheel_id, "speed", speed * direction)
-        -- reset values
-        speed = 0
+	-- reset values
+	speed = 1
 end
 
 function onKeyDown(key)
