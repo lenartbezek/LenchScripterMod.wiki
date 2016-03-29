@@ -16,24 +16,27 @@ wheel_id = "WHEEL 1"
 direction = 1
 speed = 0
 
+besiege:setToggleMode(wheel_id, "AUTOMATIC", true)
+
 function onUpdate()
-	-- updates the speed on every frame
-	besiege:setSliderValue(wheel_id, "speed", speed * direction)
-	-- reset values
+    -- updates the speed on every frame
+    besiege:setSliderValue(wheel_id, "SPEED", speed * direction)
+    -- reset values
 	speed = 0
 end
 
 function onKeyDown(key)
-	-- inverts the direction of the spinning when I is pressed
-	key == KeyCode.I then
-		direction = direction * -1
-	end
+    -- inverts the direction of the spinning when I is pressed
+    if key == KeyCode.I then
+        direction = direction * -1
+		besiege:log(string.format("New direction: %d", direction))
+    end
 end
 
 function onKeyHeld(key)
-	-- the wheel spins when U is held down
-	key == KeyCode.U then
-		speed = 1
-	end
+    -- the wheel spins when U is held down
+    if key == KeyCode.U then
+        speed = 1
+    end
 end
 ```
