@@ -2,11 +2,11 @@ The Mod looks for scripts to load in the /Besiege_Data/Scripts subfolder of your
 
 The scripts starts executing at the start of simulation and ends at the end of it.
 
-`besiege:onUpdate()` is called on every frame.
+`onUpdate()` is called on every frame.
 
-`besiege:onKeyDown(key)` is called once for every keypress.
+`onKeyDown(key)` is called once for every keypress.
 
-`besiege:onKeyHeld(key)` is called every frame a key is held.
+`onKeyHeld(key)` is called every frame a key is held.
 
 Example script:
 
@@ -16,21 +16,21 @@ wheel_id = "WHEEL 1"
 direction = 1
 speed = 0
 
-function besiege:onUpdate()
+function onUpdate()
 	-- updates the speed on every frame
-	besiege.setSliderValue(wheel_id, "speed", speed * direction)
+	besiege:setSliderValue(wheel_id, "speed", speed * direction)
 end
 
-function besiege:onKeyDown(key)
+function onKeyDown(key)
 	-- inverts the direction of the spinning when I is pressed
-	key == besiege.keyCodes.I then
+	key == KeyCode.I then
 		direction = direction * -1
 	end
 end
 
-function besiege:onKeyHeld(key)
+function onKeyHeld(key)
 	-- the wheel spins when U is held down
-	key == besiege.keyCodes.U then
+	key == KeyCode.U then
 		speed = 1
 	else
 		speed = 0
