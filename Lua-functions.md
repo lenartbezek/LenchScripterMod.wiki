@@ -64,7 +64,7 @@ Returns the first key binding integer value of the blocks action, specified by k
 
 ```lua
 key = besiege:getKey("ROCKET 1", "LAUNCH")
-besiege:log(string.format("Rocket launched by: %d", key))
+besiege:log(string.format("Rocket is launched by pressing: %d", key))
 ```
 
 ### clearKeys(string blockId, string keyName)
