@@ -151,3 +151,11 @@ Marks can be manipulated by calling methods from their class.
 * move(Vector3 target)
 * setColor(Color c)
 * clear()
+
+Example:
+```lua
+m = createMark(Vector3(1, 1, 1))
+m:move(2, 2, 2)
+m:setColor(Color(0, 1, 0)) --green
+m:clear()
+```
