@@ -1,11 +1,19 @@
-Block identifier is a case insensitive string, made of blocks name and a sequential number.
+### Identifying blocks with sequential identifiers:
+
+Block identifier is a case insensitive string, made of a blocks name and his sequential number. This is the fastest way to select blocks.
 
 Examples:
 
-`STARTING BLOCK 1`
+* `STARTING BLOCK 1`
+* `Flamethrower 17`
+* `simple rope + winch 3`
 
-`fLaMeTHRoweR 17`
+### Identifying blocks with their GUIDs:
 
-`simple rope + winch 3`
+Alternatively, you can also identify blocks by their GUID. This way is independent of ordering of blocks and thus more reliable.
 
-To view a blocks ID, press LeftShift while pointing at it to print it into console.
+Examples:
+
+* `f987a650-2e7d-4f73-b2a5-84798506ad4e`
+
+**To view blocks identifiers, press LeftShift while pointing at it to print it into console.**
