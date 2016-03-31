@@ -132,3 +132,22 @@ Returns the directed yaw angle in degrees, ranging from -180 to 180.
 ## Marks
 
 With the following functions, user can easily put a mark (small coloured sphere object) to a desired location.
+
+### createMark(Vector3 pos)
+
+Initializes and returns a Mark game object at the given position.
+
+```lua
+mousepointer_location = besiege:getRaycastHit()
+mark = createMark(mousepointer_location)
+```
+
+### clearMarks()
+
+Clears all initialized marks.
+
+Marks can be manipulated by calling methods from their class.
+
+* move(Vector3 target)
+* setColor(Color c)
+* clear()
