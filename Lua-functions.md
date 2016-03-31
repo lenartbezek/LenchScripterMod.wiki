@@ -40,7 +40,7 @@ Throws an exception if the property is not found.
 
 `range = besiege:getSliderValue("FLAMETHROWER 2", "RANGE")`
 
-Functions **getSliderMin(string blockId, string sliderName)** and **getSliderMax(string blockId, string sliderName)** return the sliders editor minimum and maximum values, but since you can assign any value with setSliderValue function, they are pratcically useless.
+Functions **getSliderMin(...)** and **getSliderMax(...)** return the sliders editor minimum and maximum values, but since you can assign any value with setSliderValue function, they are pratcically useless.
 
 ## Key functions
 
