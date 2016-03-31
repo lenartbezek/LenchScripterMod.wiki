@@ -10,7 +10,7 @@ Examples:
 
 ### Identifying blocks with their GUIDs:
 
-Alternatively, you can also identify blocks by their GUID. This way is independent of ordering of blocks and thus more reliable.
+Alternatively, you can also identify blocks by their GUID. This way is independent of blocks order and thus more reliable.
 
 Examples:
 
