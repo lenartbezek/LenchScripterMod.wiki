@@ -7,12 +7,12 @@ For all Lench Scripter Mod functions look [here](https://github.com/lench4991/Be
 **besiege.log(string message)**  
 Ports to `besiege:log(string message)`.
 
-**besiege.hasSlider(number id)**  
-Does not exist in this mod.
-
 ### Property functions
 
 For functions dealing with toggle and slider properties, you will need to pass a property identifier in addition to the blocks identifier and value.
+
+**besiege.hasSlider(number id)**  
+Does not exist in this mod.
 
 **besiege.getSliderValue(number id)**  
 `besiege:getSliderValue(string blockId, string sliderName)`
