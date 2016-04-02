@@ -5,7 +5,7 @@ As you probably noticed, Lench Scripter Mod functions are called like methods of
 For all Lench Scripter Mod functions look [here](https://github.com/lench4991/BesiegeScripterMod/wiki/Lua-functions).
 
 **besiege.log(string message)**  
-Ports to besiege:log(string message).
+Ports to `besiege:log(string message)`.
 
 **besiege.hasSlider(number id)**  
 Does not exist in this mod.
