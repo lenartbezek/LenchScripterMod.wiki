@@ -98,7 +98,7 @@ end
 Does not exist in this mod.
 
 **besiege.keyCodes**  
-The table containing key codes is renamed to resemble UnityEngine.KeyCode
+The table containing key codes is renamed to resemble UnityEngine.KeyCode.  
 Access them like so:
 ```lua
 KeyCode.T
