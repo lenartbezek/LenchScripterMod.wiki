@@ -30,7 +30,7 @@ Does not exist in this mod.
 Does not exist in this mod.
 
 **besiege.setToggleMode(number id, boolean mode)**  
-`besiege:setToggleMode(string blockId, string toggleName)`
+`besiege:setToggleMode(string blockId, string toggleName, boolean value)`
 
 ### Angle and position functions
 
