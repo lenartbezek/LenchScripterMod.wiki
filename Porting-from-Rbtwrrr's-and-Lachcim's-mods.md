@@ -1,4 +1,4 @@
-The following is a list of functions used in Rbtwrrr's and Lachcim's mods with a short guides on how to port them.
+The following is a list of functions used in Rbtwrrr's and Lachcim's mods with short guides on how to port them.
 
 As you probably noticed, Lench Scripter Mod functions are called like methods of an object, rather than elements of a table. This means you will be typing `besiege:function()` with a colon rather than `besiege.function()` with a dot.
 
