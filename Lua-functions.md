@@ -8,9 +8,12 @@ Used to print into console.
 `besiege:log("Hello World")`
 
 ### getTime()
-Used to get time in milliseconds from the start of the simulation.
+Used to get time in milliseconds from the start of the simulation, independent of the in-game timescale slider.
 
 `ms = besiege:getTime()`
+
+### getScaledTime()
+Used to get time in milliseconds from the start of the simulation, consistent with the in-game timescale slider.
 
 ## Property functions
 
@@ -107,6 +110,13 @@ Returns the angular velocity vector of the blocks rigidbody in degrees per secon
 
 `wheel_angular = besiege.getAngular("WHEEL 7")`
 
+### useDegrees() and useRadians()
+Used to toggle between using degrees or radians. Degrees are used by default.
+```lua
+besiege:useRadians()
+radian_vector = besiege:getEulerAngles("SPINNING 1")
+```
+
 ### getRaycastHit()
 
 Returns the point where mouse cursor is pointing in a form of a vector.
@@ -159,3 +169,16 @@ m:move(2, 2, 2)
 m:setColor(Color(0, 1, 0)) --green
 m:clear()
 ```
+
+## Lua watchlist
+
+Instead of logging your debugging information to console, you can use the [Lua watchlist](https://github.com/lench4991/BesiegeScripterMod/wiki/Lua-watchlist).
+
+### watch(string name, System.Object value)
+Reports the value to the watchlist under the specified display name.
+
+`besiege:watch("Rocket velocity:", besiege:getVelocity("ROCKET 1"))`
+
+### clearWatchlist()
+Clears all entries from watchlist.
+
