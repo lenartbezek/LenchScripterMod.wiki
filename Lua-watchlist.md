@@ -1,4 +1,5 @@
-Lua watchlist is a better alternative to console debugging. By default, you can open it with `Ctrl + I`.
+Lua watchlist is a better alternative to console debugging.  
+By default, you can open it with `Ctrl + I`.
 
 It can access global Lua variables by name. Local variables can be reported through script:
 ```lua
