@@ -182,3 +182,7 @@ Reports the value to the watchlist under the specified display name.
 ### clearWatchlist()
 Clears all entries from watchlist.
 
+## Advanced use
+
+### getBlock(string blockId)
+Returns a [UnityEngine.GameObject](http://docs.unity3d.com/ScriptReference/GameObject.html) representing the BlockBehaviour component of the selected block.
