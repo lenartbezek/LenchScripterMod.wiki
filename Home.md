@@ -1,4 +1,3 @@
-# Lench Scripter Mod
 Welcome to the Lench Scripter Mod wiki!
 
 This mod enables the user to control their Besiege machine through the use of Lua scripts. It is designed to run with [Spaar's Mod Loader](http://forum.spiderlinggames.co.uk/forum/main-forum/besiege-early-access/modding/8432-spaar-s-mod-loader-1-3-3-besiege-v0-27). It has similar functionality to that of [Rtbwrrr's](http://forum.spiderlinggames.co.uk/forum/main-forum/besiege-early-access/modding/37479-rbtwrrr-scripter-lachcim-s-scripting-mod-revived-spaar-s-mod-loader-besiege-0-23) or [Lachcim's](http://forum.spiderlinggames.co.uk/forum/main-forum/besiege-early-access/modding/24172-spaar-s-modloader-lachcim-s-scripting-mod-beta-for-besiege-0-10) mod.
