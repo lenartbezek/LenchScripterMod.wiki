@@ -2,13 +2,17 @@ Hello and thank you for downloading my scripting mod!
 
 With this guide, I will try to show you how to get started using my scripting mod to control your creations by taking you through the process of making a few machines, starting very simple and going more advanced every time.
 
+Examples:
+*[Writing your first script](#example1)
+*[Something useful](#example2)
+
 ### How it works
 
 As you probably noticed if you downloaded the mod, it comes with an example machine and script. The script comes in a separate folder called Scripts and has the same name as the machine, but with .lua extension. 
 
 This is how the mod finds the right script to run. It starts when you start the simulation.
 
-### 1. Writing your first script
+### 1. Writing your first script<a name="example1"></a>
 
 Let's make something simple. We want a vehicle that can run at different speeds. We will do this by setting it's wheels speed sliders in the script.
 
@@ -79,4 +83,100 @@ end
 There we go. We can now change the speed of the car while driving it!  
 Want to see how the speed changes? Press `Ctrl+I` to open the Lua Watclist, type `v` into the field and press add.
 You can now see the variable value and even change it by clicking on it.
+
+### 2. Something useful<a name="example2"></a>
+
+That was just to get the feeling. Now let's make something actually worth the effort.
+
+You know how nice it would be sometimes if steering hinges reset their angle when you stopped pressing the key? We can make that! Well, not with actual steering hinges, because we can't make them turn without us pressing the key, we can only change their speed.
+
+So we'll use a spinning block. If we want it to hold still, we can just set it's speed to zero, and we can change the direction of the spin by setting positive or negative speed.
+
+Here's our machine:  
+![Steering machine](http://puu.sh/o9VLs/27c575f36e.jpg)
+
+
+***
+
+This time we will be controlling the slider values indirectly. We need to set just the right speed for the spinning block to turn to the desired angle, and then stop. We will be calculating the new speed on every frame, so we must put the code into the following function:
+```lua
+function onUpdate()
+    -- code that executes on every frame
+end
+```
+
+But how do we know which way to turn? We need to know where we are steering first in order to adjust. Our steering angle is the difference between where the car is pointing and where the wheels are pointing.
+
+![Steering angle](http://puu.sh/o9W7H/9be777f6c6.jpg)
+
+***
+
+We need car heading and steering block heading angles first. Good way to get them is by calling getEulerAngles(blockId).
+This method will return a vector of three angles, one for each axis (x, y, z) in range from 0 to 360.
+
+```lua
+car_angles = besiege:getEulerAngles("STARTING BLOCK 1")
+spinning_angles = besiege:getEulerAngles("SPINNING 1")
+```
+
+![Euler angles](http://puu.sh/o9Xgh/7ec56c2b9d.jpg)
+
+By toying around with the car a bit, we can see that the values we want are in the vector's `y` component. Now we need to calculate the angle between them. This is tricky, because we need to get the shortest angle and we can't just substract the smaller from the bigger one. For example, the shortest angle between 330° and 30° is 60° and not 300°.
+
+Good thing is we can access methods from C# Mathf module. Function Mathf.DeltaAngle will get us what we want.
+```lua
+car_heading = besiege:getEulerAngles("STARTING BLOCK 1").y
+spinning_heading = besiege:getEulerAngles("SPINNING 1").y
+steering_angle = Mathf.DeltaAngle(car_heading, spinning_heading)
+```
+
+![Positive and negative steering angle](http://puu.sh/o9YrY/5258476946.jpg)
+
+Mathf.DeltaAngle calculates the shortest angle from car_heading to spinning_heading. That's why if car_heading is bigger, we get negative value, which means **negative steering angle is left and positive is right**, as you can see on the picture.
+
+
+***
+
+We have our steering angle. Now we need to know how we want to steer. We will create a variable called `target_angle`.
+Target angle will be 30 degrees to the left (-30) if we're holding down left arrow, and 30 degrees to the right (+30) when we're holding down right arrow. If we let go of the keys, the `target_angle` will return back to 0.
+
+We achieve this by resetting target angle to zero on the end of `onUpdate()` function, and then if key is still held, we reset it inside `onKeyHeld(key)` function.
+
+At this point, this is our script:   
+```lua
+target_angle = 0
+
+function onUpdate()
+	car_heading = besiege:getEulerAngles("STARTING BLOCK 1").y
+	spinning_heading = besiege:getEulerAngles("SPINNING 1").y
+	steering_angle = Mathf.DeltaAngle(car_heading, spinning_heading)
+	-- code for calculating speed goes here
+	target_angle = 0
+end
+
+function onKeyHeld(key)
+	if key == KeyCode.LeftArrow then
+		target_angle = -30
+	end
+	if key == KeyCode.RightArrow then
+		target_angle = 30
+	end
+end
+
+```
+
+***
+
+But before we reset `target_angle` to zero, we need to set the spinning blocks speed in a way for it to start turning towards the target angle.
+To keep it simple for now, let's just try substracting them. The maximum difference between the angles is 60, so if we divide it by 120, we will get maximum 0.5 speed slider value. That way we can keep the steering smooth.
+
+```lua
+speed = (steering_angle - target_angle)/120
+```
+
+Now we only need to set the slider value:
+
+```lua
+besiege:setSliderValue("SPINNING 1", "SPEED", speed)
+```
 
