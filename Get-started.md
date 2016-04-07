@@ -2,9 +2,9 @@ Hello and thank you for downloading my scripting mod!
 
 With this guide, I will try to show you how to get started using my scripting mod to control your creations by taking you through the process of making a few machines, starting very simple and going more advanced every time.
 
-Examples:
-*[Writing your first script](#example1)
-*[Something useful](#example2)
+Examples:  
+1. [Writing your first script](#example1)  
+2. [Something useful](#example2)
 
 ### How it works
 
@@ -180,3 +180,5 @@ Now we only need to set the slider value:
 besiege:setSliderValue("SPINNING 1", "SPEED", speed)
 ```
 
+The result is satisfying.
+[![Result](https://img.youtube.com/vi/HlGw9eq-WvI/0.jpg)](https://www.youtube.com/watch?v=HlGw9eq-WvI)
