@@ -189,11 +189,11 @@ The result is satisfying.
 You should be able to do some real scripting by now. And that's what we're going to do.
 
 Here's our next objective:  
-![Drone](http://puu.sh/oa5K2/178873ec7e.jpg)
+![Drone](http://puu.sh/oaGjR/fc71611475.jpg)
 
-Create a drone with four spinning blocks for propellers. Invert two of those to balance it. We will be writing an autopilot stabilisation script for the drone. It's quite stable on it's own, so it won't be that hard to tune it, but it will teach you the concepts behind it.
+Create a drone with four spinning blocks for propellers. Invert two of those to balance it. We will be writing an autopilot stabilisation script for the drone. It's quite stable on it's own, so it won't be that hard to tune it, but it will teach you the concepts behind it. We will also include a reactionary wheel in the center to turn the drone left and right.
 
-First, find out at what speed of the spinning blocks the drone hovers at the same altitude. With my drone, that speed was 0.84. Save it to a global variable `HOVER_SPEED`. The speeds we will be applying to the spinning blocks will all be deviations of this value.
+First, find out at what speed of the spinning blocks the drone hovers at the same altitude. With my drone, that speed was 0.9. Save it to a global variable `HOVER_SPEED`. The speeds we will be applying to the spinning blocks will all be deviations of this value.
 
 ***
 
@@ -212,45 +212,56 @@ function onKeyHeld(key)
         target_pitch = 7
     end
     if key == KeyCode.LeftArrow then
-        target_roll = 7
-    end
-    if key == KeyCode.RightArrow then
         target_roll = -7
     end
-    if key == KeyCode.RightShift then
-        target_altitude = target_altitude + 3 * Time.deltaTime
+    if key == KeyCode.RightArrow then
+        target_roll = 7
     end
-    if key == KeyCode.RightControl then
-        target_altitude = target_altitude - 3 * Time.deltaTime
+    if key == KeyCode.I then
+        target_altitude = target_altitude + 5 * Time.deltaTime
+    end
+    if key == KeyCode.K then
+        target_altitude = target_altitude - 5 * Time.deltaTime
     end
 end
 ```
 
-As you see, we will be using `RightShift` and `RightControl` to move the target altitude. When the key is held, we will be moving it by 3 units per second. We get this by multiplying 3 with [Time.deltaTime](http://docs.unity3d.com/ScriptReference/Time-deltaTime.html).
+As you see, we will be using `I` and `K` to move the target altitude. When the key is held, we will be moving it by 5 units per second. We get this by multiplying 5 with [Time.deltaTime](http://docs.unity3d.com/ScriptReference/Time-deltaTime.html).
 
 Arrow keys will be controlling pitch and roll. Each will bank the drone for 7 degrees in it's direction.
 
 ***
 
-Same as before, first step is getting machine's parameters: angles and altitude. We need to convert them in a way to match our target values.
+Same as before, first step is getting machine's parameters: angles and altitude. We need to convert them in a way to match our target values. Because we will be using more advanced control loop feedback mechanisms (controllers) than last time, we will also need the rate of change (speed) of the machine's parameters.  
+```lua
+last_altitude = b:getPosition().y
+last_pitch = 0
+last_roll = 0
 
-With our machine and target parameters ready, it's time to program our controllers or control loop feedback mechanisms. Real drones do this by implementing [PID (proportional-integral-derivative) controller](https://en.wikipedia.org/wiki/PID_controller) and so will we.
+function getMachineParameters()
+    machine_altitude = b:getPosition().y
+    vertical_velocity = (machine_altitude - last_altitude) / Time.deltaTime
+
+    machine_pitch = b:getPitch()
+    pitch_velocity = (machine_pitch - last_pitch) / Time.deltaTime
+
+    machine_roll = b:getRoll()
+    roll_velocity = (machine_roll - last_roll) / Time.deltaTime
+
+    last_altitude = machine_altitude
+    last_pitch = machine_pitch
+    last_roll = machine_roll
+end
+```
+
+With our machine and target parameters ready, it's time to program our controllers. Real drones do this by implementing [PID (proportional-integral-derivative) controller](https://en.wikipedia.org/wiki/PID_controller) and so will we.
+
+***
 
 The PID controller accounts for present values, past values and possible future values. It determines the output based on three components:
 * proportional error - distance to the target value
 * integral error - proportional error accumulated over time
 * derivative error - error based on the rate of change (speed)
-
-This means that in order to implement a PID controller, we also need to know the rate of change of our machine's parameters. For our drone, we can get these by calling:
-```lua
-vertical_velocity = besiege:getVelocity().y
-angular_pitch = besiege:getAngularVelocity().x
-angular_roll = besiege:getAngularVelocity().z
-```
-
-***
-
-On to the controller.
 
 The proportional error is basically what we used in the previous example - we subtracted the values. For altitude controller, this would be:
 ```lua
@@ -264,10 +275,8 @@ altitude_i_error = altitude_i_error + altitude_p_error * Time.deltaTime
 
 Finally the derivative component which is simply the speed or rate of change. Accounting for this will greatly help us fix on the target, especially when the controlled value carries momentum, in this case our drone falling or rising rapidly.
 ```lua
-altitude_d_error = vertical_velocity
+altitude_d_error = - vertical_velocity
 ```
-
-![PID Controller](https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/PID_en_updated_feedback.svg/720px-PID_en_updated_feedback.svg.png)
 
 The output value will be normalized sum of these components, multiplied by their gain coefficients:
 ```lua
@@ -280,12 +289,12 @@ For now, we can set them to 1. Later, when tuning the controllers, we will chang
 
 The output value for the altitude controller is now:
 ```lua
-altitude_adjustment = (altitude_p_error * altitude_p_gain +
-                       altitude_i_error * altitude_i_gain +
-                       altitude_d_error * altitude_d_gain) / 15
+    altitude_adjustment = ( altitude_p_error * altitude_p_gain +
+                            altitude_i_error * altitude_i_gain +
+                            altitude_d_error * altitude_d_gain) / 20
 ```
 
-The controller returns zero when the machine is on target. By dividing the output value by 15, it's proportional component will now return 1 when 15 units below target or -1 when 15 units above target.
+The controller returns zero when the machine is on target. By dividing the output value by 20, it's proportional component will now return 1 when 20 units below target or -1 when 20 units above target. With this, we try to normalize the output between -1 (rotors standing still) and +1 (rotors at double hover speed).
 
 We implement similar controllers also for pitch and roll.
 
@@ -293,13 +302,24 @@ We implement similar controllers also for pitch and roll.
 
 Now it's time to apply new values.
 
-Altitude adjustment applies to all rotors equally. Every rotors new speed is now  
-`HOVER_SPEED + HOVER_SPEED * altitude_adjustment`.
+Altitude adjustment applies to all rotors equally. Every rotors new speed is now:  
+```lua
+front_left_speed = HOVER_SPEED + HOVER_SPEED * (altitude_adjustment - pitch_adjustment - roll_adjustment)
+front_right_speed = HOVER_SPEED + HOVER_SPEED * (altitude_adjustment - pitch_adjustment + roll_adjustment)
+rear_left_speed = HOVER_SPEED + HOVER_SPEED * (altitude_adjustment + pitch_adjustment - roll_adjustment)
+rear_right_speed = HOVER_SPEED + HOVER_SPEED * (altitude_adjustment + pitch_adjustment + roll_adjustment)
+```
 
-For roll and pitch, two of the rotors on one side have their adjustments multiplied by -1.
+For roll and pitch, two of the rotors have negative sign infront of them. That's because to increase machine's pitch angle, we will decrease speed of rear rotors and increase the speed of front rotors for example.
+
+***
 
 With all controllers in place, it is time to tune them.
 
-![PID tuning](https://upload.wikimedia.org/wikipedia/commons/c/c0/Change_with_Ki.png)
+![PID tuning](http://puu.sh/oaHeq/9deb411286.jpg)
 
-For tuning, we watch how far the drone overshoots the target. We want the drone to reach the target as fast as possible, but minimalise the overshoot and the wobble that comes after it. Overshooting with altitude could prove extremely problematic, especially when trying to land the drone, as it would slam it into the ground.
+We watch how far the drone overshoots the target. We want the drone to reach the target as fast as possible, but minimalise the overshoot and the wobble that comes after it. Overshooting with altitude could prove extremely problematic, especially when trying to land the drone, as it would slam it into the ground. Overshooting with pitch or roll is more acceptable, as we want to keep good responsiveness of the controls.
+
+When tuning the pitch and roll controllers, we notice that it the drone sometimes starts shaking violently. It seems that the drone carries too much rotational inertia, so it just swings over the target value and then comes back with the same speed. To fix it, we will lower the `d_gain` parameter.
+
+If you tuned your controllers right, the drone should be easy and responsive to fly.
