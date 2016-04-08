@@ -139,7 +139,7 @@ Mathf.DeltaAngle calculates the shortest angle from car_heading to spinning_head
 ***
 
 We have our steering angle. Now we need to know how we want to steer. We will create a variable called `target_angle`.
-Target angle will be 30 degrees to the left (-30) if we're holding down left arrow, and 30 degrees to the right (+30) when we're holding down right arrow. If we let go of the keys, the `target_angle` will return back to 0.
+Target angle will be 30 degrees to the left (-30) if we're holding down left arrow and 30 degrees to the right (+30) when we're holding down right arrow. If we let go of the keys, the `target_angle` will return back to 0.
 
 We achieve this by resetting target angle to zero on the end of `onUpdate()` function, and then if key is still held, we reset it inside `onKeyHeld(key)` function.
 
