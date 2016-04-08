@@ -5,6 +5,7 @@ With this guide, I will try to show you how to get started using my scripting mo
 Examples:  
 1. [Writing your first script](#example1)  
 2. [Something useful](#example2)
+3. [First flight](#example3)
 
 ### How it works
 
