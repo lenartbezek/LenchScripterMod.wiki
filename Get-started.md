@@ -230,6 +230,8 @@ As you see, we will be using `I` and `K` to move the target altitude. When the k
 
 Arrow keys will be controlling pitch and roll. Each will bank the drone for 7 degrees in it's direction.
 
+![Drone angles](http://puu.sh/oaNGc/6c43ce0183.jpg)
+
 ***
 
 Same as before, first step is getting machine's parameters: angles and altitude. We need to convert them in a way to match our target values. Because we will be using more advanced control loop feedback mechanisms (controllers) than last time, we will also need the rate of change (speed) of the machine's parameters.  
