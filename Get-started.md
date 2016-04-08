@@ -323,3 +323,8 @@ We watch how far the drone overshoots the target. We want the drone to reach the
 When tuning the pitch and roll controllers, we notice that it the drone sometimes starts shaking violently. It seems that the drone carries too much rotational inertia, so it just swings over the target value and then comes back with the same speed. To fix it, we will lower the `d_gain` parameter.
 
 If you tuned your controllers right, the drone should be easy and responsive to fly.
+
+
+***
+
+Giving up? Download the finished drone [here](http://www.mediafire.com/download/526t5hkrvund56t/drone.zip).
