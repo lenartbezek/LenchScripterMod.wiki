@@ -80,7 +80,7 @@ Throws an exception if the property is not found.
 Functions `getSliderMin(...)` and `getSliderMax(...)` return the sliders editor minimum and maximum values, but since you can assign any value with setSliderValue function, they are pratcically useless.
 
 ## Key functions<a name="key"></a>
-Functions used to manipulate blocks key bindings do so with action identifiers. These are case insensitive and equal to the display name in the in-game key mapper window. For example, a wheel will have key bindings for 'FORWARDS' and 'REVERSE'.
+Functions used to manipulate blocks key bindings do so with action identifiers. These are case insensitive and equal to the display name in the in-game key mapper window. For example, a wheel will have key bindings for `FORWARDS` and `REVERSE`.
 
 * **addKey(string blockId, string keyName, int keyValue)** 
 Used to add key binding to the blocks action, specified by key name.
