@@ -89,9 +89,9 @@ You can now see the variable value and even change it by clicking on it.
 
 That was just to get the feeling. Now let's make something actually worth the effort.
 
-You know how nice it would be sometimes if steering hinges reset their angle when you stopped pressing the key? We can make that! Well, not with actual steering hinges, because we can't make them turn without us pressing the key, we can only change their speed.
+You know how nice it would be sometimes if steering hinges reset their angle when you stopped pressing the key? We can make that!
 
-So we'll use a spinning block. If we want it to hold still, we can just set it's speed to zero, and we can change the direction of the spin by setting positive or negative speed.
+Except we won't be using steering hinges. To simpify things, we'll just use something we can control with a single variable - a spinning block. If we want it to hold still, we can just set it's speed to zero, and we can change the direction of the spin by setting positive or negative speed.
 
 Here's our machine:  
 ![Steering machine](http://puu.sh/o9VLs/27c575f36e.jpg)
