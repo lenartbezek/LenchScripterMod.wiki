@@ -98,7 +98,7 @@ Used to replace the first key binding of the blocks action, specified by key nam
 Returns the first key binding integer value of the blocks action, specified by key name.
 
         key = besiege:getKey("ROCKET 1", "LAUNCH")
-        besiege:log(string.format("Rocket is launched by pressing: %d", key))
+        besiege:log("Rocket is launched by pressing:" .. key))
 
 * **clearKeys(string blockId, string keyName)**  
 Clears all key bindings for the specified action.
