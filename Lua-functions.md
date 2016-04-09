@@ -1,83 +1,98 @@
 To manipulate Besiege blocks, use methods in an object named `besiege`:
 
-## Miscelaneous functions
+## Miscellaneous functions<a name="miscellaneous"></a>
 
-### log(string msg)
+* **log(string msg)**  
 Used to print into console.
 
-`besiege:log("Hello World")`
+        besiege:log("Hello World")
 
-### getTime()
+* **getTime()**  
 Used to get time in milliseconds from the start of the simulation, independent of the in-game timescale slider.
+This time runs independent of Unity engine, so it's useful for measuring if your script takes too long to execute.
 
-`ms = besiege:getTime()`
+        ms = besiege:getTime()
 
-### getScaledTime()
-Used to get time in milliseconds from the start of the simulation, consistent with the in-game timescale slider.
+* **getScaledTime()**  
+Used to get time in milliseconds from the start of the simulation, consistent with the in-game timescale slider. Use this for calculating velocity and rate of change.
 
-## Property functions
+## Lua watchlist
 
+Instead of logging your debugging information to console, you can use the [Lua watchlist](https://github.com/lench4991/BesiegeScripterMod/wiki/Lua-watchlist).
+
+* **watch(string name, System.Object value)**  
+Reports the value to the watchlist under the specified display name.
+
+        besiege:watch("Rocket velocity:", besiege:getVelocity("ROCKET 1"))
+
+* **clearWatchlist()**  
+Clears all entries from watchlist.
+
+## Activating blocks<a name="activating"></a>
+Blocks are activated by specifying their action, which is identical to the display name of the key bind, for example `IGNITE` for flamethrowers or `FORWARDS` for wheels. For full list of actions, see the [property identifirers page](https://github.com/lench4991/LenchScripterMod/wiki/Property-identifiers).
+
+* **action(string blockId, string actionName)**  
+Makes a block do the specified action for the duration of the frame. If you call it on every frame, the block will do the action continuously.
+
+        besiege:action("CANNON 1", "SHOOT")
+
+
+## Property functions<a name="property"></a>
 Following functions access blocks properties using additional property identifiers. You can get more information on property identifiers [here](https://github.com/lench4991/BesiegeScripterMod/wiki/Property-identifiers).
 
-### setToggleMode(string blockId, string toggleName, bool value)
+* **setToggleMode(string blockId, string toggleName, bool value)** 
 Used to toggle various block properties.
 
-`besiege:setToggleMode("FLYING SPIRAL 3", "REVERSE", true)`
+        besiege:setToggleMode("FLYING SPIRAL 3", "REVERSE", true)
 
-### setSliderValue(string blockId, string sliderName, float value)
+* **setSliderValue(string blockId, string sliderName, float value)**  
 Used to set slider value of various block properties.
 Can be set over the limits of maximum and minimum slider values.
 
-`besiege:setSliderValue("FLYING SPIRAL 3", "FLYING SPEED", 3.4)`
+        besiege:setSliderValue("FLYING SPIRAL 3", "FLYING SPEED", 3.4)
 
-### getToggleMode(string blockId, string toggleName)
+* **getToggleMode(string blockId, string toggleName)**  
 Used to get the toggle value of various block properties.
 Throws an exception if the property is not found.
 
-`is_automatic = besiege:setToggleMode("FLYING SPIRAL 3", "AUTOMATIC")`
+        is_automatic = besiege:setToggleMode("FLYING SPIRAL 3", "AUTOMATIC")
 
-### getSliderValue(string blockId, string sliderName)
-
+* **getSliderValue(string blockId, string sliderName)**
 Used to get the slider value of various block properties.
 Throws an exception if the property is not found.
 
-`range = besiege:getSliderValue("FLAMETHROWER 2", "RANGE")`
+        range = besiege:getSliderValue("FLAMETHROWER 2", "RANGE")
 
-Functions **getSliderMin(...)** and **getSliderMax(...)** return the sliders editor minimum and maximum values, but since you can assign any value with setSliderValue function, they are pratcically useless.
+Functions `getSliderMin(...)` and `getSliderMax(...)` return the sliders editor minimum and maximum values, but since you can assign any value with setSliderValue function, they are pratcically useless.
 
-## Key functions
-
+## Key functions<a name="key"></a>
 Functions used to manipulate blocks key bindings do so with action identifiers. These are case insensitive and equal to the display name in the in-game key mapper window. For example, a wheel will have key bindings for 'FORWARDS' and 'REVERSE'.
 
-### addKey(string blockId, string keyName, int keyValue)
-
+* **addKey(string blockId, string keyName, int keyValue)** 
 Used to add key binding to the blocks action, specified by key name.
 
-`besiege:addKey("WHEEL 1", "FORWARDS", KeyCode.F)`
+        besiege:addKey("WHEEL 1", "FORWARDS", KeyCode.F)
 
-### replaceKey(string blockId, string keyName, int keyValue)
+* **replaceKey(string blockId, string keyName, int keyValue)** 
 
 Used to replace the first key binding of the blocks action, specified by key name.
 
-`besiege:replaceKey("WHEEL 1", "FORWARDS", KeyCode.F)`
+        besiege:replaceKey("WHEEL 1", "FORWARDS", KeyCode.F)
 
-### getKey(string blockId, string keyName)
-
+* **getKey(string blockId, string keyName)**  
 Returns the first key binding integer value of the blocks action, specified by key name.
 
-```lua
-key = besiege:getKey("ROCKET 1", "LAUNCH")
-besiege:log(string.format("Rocket is launched by pressing: %d", key))
-```
+        key = besiege:getKey("ROCKET 1", "LAUNCH")
+        besiege:log(string.format("Rocket is launched by pressing: %d", key))
 
-### clearKeys(string blockId, string keyName)
-
+* **clearKeys(string blockId, string keyName)**  
 Clears all key bindings for the specified action.
-`besiege:clearKeys("ROCKET 1", "LAUNCH")`
 
-## Vector functions
+        besiege:clearKeys("ROCKET 1", "LAUNCH")
 
-Following functions that return a vector do so using [UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html). You can call any of its C# fields and methods through NLua reflection.
+## Vector functions<a name="vector"></a>
+Following functions that return a vector do so using [UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html).  
+You can call any of its C# fields and methods through NLua reflection.
 
 Examples:
 ```lua
@@ -88,72 +103,83 @@ m = v.magnitude
 angle = Vector3:Angle(a, b)
 ```
 
-### getPosition(string blockId)
-Return the coordinates of the block in a vector. Default argument is starting block.
+### Miscelaneous<a name="vector_miscellaneous"></a>
 
-`rocket_pos_vector3 = besiege:getPosition("ROCKET 3")`   
-`rocket_pos_x = rocket_pos_vector3.x`
-
-### getVelocity(string blockId)
-Returns the velocity vector of the blocks rigidbody in units per second. Default argument is starting block.
-
-`wheel_velocity = besiege:getVelocity("WHEEL 4")`   
-`wheel_vertical_velocity = wheel_velocity.y`
-
-### getEulerAngles(string blockId)
-Returns the euler angles vector of the specified block, respective to the blocks forward, right, up vectors. If no argument is used, starting block is used. Values are returned in range from 0 to 360 degrees.
-
-`rotation = besiege:getEulerAngles('PROPELLER 4')`
-
-### getAngularVelocity(string blockId)
-Returns the angular velocity vector of the blocks rigidbody in degrees per second. Default argument is starting block.
-
-`wheel_angular = besiege.getAngular("WHEEL 7")`
-
-### useDegrees() and useRadians()
-Used to toggle between using degrees or radians. Degrees are used by default.
-```lua
-besiege:useRadians()
-radian_vector = besiege:getEulerAngles("SPINNING 1")
-```
-
-### getRaycastHit()
-
+* **getRaycastHit()**  
 Returns the point where mouse cursor is pointing in a form of a vector.
 
-Following angle functions are swapped in a way to fit starting blocks initial position. This means that at the start of the simulation, starting blocks angles will be 0, 0, 0.
+* **useDegrees()** and **useRadians()**  
+Used to toggle between using degrees or radians. Degrees are used by default.  
+After a call, all functions returning angles will return them in the specified units.
 
-**getHeading(string blockId)**
+        besiege:useRadians()
+        radian_vector = besiege:getEulerAngles("SPINNING 1")
 
-Returns the directed heading angle in degrees, ranging from 0 to 360.
+### Block's transformation<a name="vector_transformation"></a>
 
-**getPitch(string blockId)**
+* **getPosition(string blockId)**  
+Return the coordinates of the block in a vector. Default argument is starting block.
 
-Returns the directed pitch angle in degrees, ranging from -180 to 180.
+        rocket_pos_vector3 = besiege:getPosition("ROCKET 3")   
+        rocket_pos_x = rocket_pos_vector3.x
 
-**getRoll(string blockId)**
+* **getEulerAngles(string blockId)**  
+Returns the euler angles vector of the specified block, respective to the blocks forward, right, up vectors. If no argument is used, starting block is used. Values are returned in ranges 0-360 or 0-2*PI.
 
-Returns the directed roll angle in degrees, ranging from -180 to 180.
+        rotation = besiege:getEulerAngles('PROPELLER 4')
 
-**getYaw(string blockId)**
+* **getForward(string blockId)**  
+Returns the forward direction vector of the block. Default argument is starting block.
 
-Returns the directed yaw angle in degrees, ranging from -180 to 180.
+* **getUp(string blockId)**  
+Returns the up direction vector of the block. Default argument is starting block.
 
-## Marks
+* **getRight(string blockId)**  
+Returns the right direction vector of the block. Default argument is starting block.
+
+### Block's rigid body<a name="vetctor_rigidbody"></a>
+Following functions require the block to have physics properties and thus cannot be called on blocks like Camera or Pin block.
+
+* **getVelocity(string blockId)**  
+Returns the velocity vector of the blocks rigidbody in units per second. Default argument is starting block.
+
+        wheel_velocity = besiege:getVelocity("WHEEL 4")  
+        wheel_vertical_velocity = wheel_velocity.y
+
+* **getAngularVelocity(string blockId)** 
+Returns the angular velocity vector of the blocks rigidbody in degrees per second. Default argument is starting block.
+
+        wheel_angular = besiege:getAngularVelocity("WHEEL 7")
+
+* **getMass(string blockId)**  
+Returns the mass of the block.
+
+        ballast_mass = besiege:getMass("BALLAST 1")
+
+* **getCenterOfMass(string blockId)**  
+Returns the center of mass, relative to the block's position as a vector.
+
+        cannon_com = besiege:getMass("CANNON 1")
+        -- to transform it into world center of mass:
+        cannon_world_com = cannon_com + besiege:getPosition("CANNON 1")
+
+* **getMachineMass()**  
+Returns the mass of the machine.
+
+* **getMachineCenterOfMass()**
+Returns the world center of mass of the machine as a vector.
+
+## Marks<a name="marks"></a>
 
 With the following functions, user can easily put a mark (small coloured sphere object) to a desired location.
 
-### createMark(Vector3 pos)
-
+* **createMark(Vector3 pos)**
 Initializes and returns a Mark game object at the given position.
 
-```lua
-mousepointer_location = besiege:getRaycastHit()
-mark = createMark(mousepointer_location)
-```
+        mousepointer_location = besiege:getRaycastHit()
+        mark = createMark(mousepointer_location)
 
-### clearMarks()
-
+* **clearMarks()** 
 Clears all initialized marks.
 
 Marks can be manipulated by calling methods from their class.
@@ -170,19 +196,23 @@ m:setColor(Color(0, 1, 0)) --green
 m:clear()
 ```
 
-## Lua watchlist
+## Modded blocks<a name="modded"></a>
 
-Instead of logging your debugging information to console, you can use the [Lua watchlist](https://github.com/lench4991/BesiegeScripterMod/wiki/Lua-watchlist).
+If you use a modded block with TGYD's BlockLoader, you can access it's public methods through his BlockScript object.
 
-### watch(string name, System.Object value)
-Reports the value to the watchlist under the specified display name.
+        my_mod_blockscript:MyPublicMethod()
 
-`besiege:watch("Rocket velocity:", besiege:getVelocity("ROCKET 1"))`
+* **getBlockScript(string blockId)**  
+Returns the modded block's BlockScript object. If the block is not modded, throws an exception.
 
-### clearWatchlist()
-Clears all entries from watchlist.
-
-## Advanced use
-
-### getBlock(string blockId)
-Returns a [UnityEngine.GameObject](http://docs.unity3d.com/ScriptReference/GameObject.html) representing the BlockBehaviour component of the selected block.
+        drum = besiege:getBlockScript("WAR DRUM 1")
+        time = 0
+        
+        function onUpdate()
+            --- strike drum every second
+            time = time + Time.deltaTime
+            if time > 1 then
+                drum:StrikeDrum()
+                time = time - 1
+            end
+        end
