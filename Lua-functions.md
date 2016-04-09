@@ -163,7 +163,7 @@ Returns the velocity vector of the blocks rigidbody in units per second. Default
         wheel_vertical_velocity = wheel_velocity.y
 
 * **getAngularVelocity(string blockId)** 
-Returns the angular velocity vector of the blocks rigidbody in degrees per second. Default argument is starting block.
+Returns the angular velocity vector of the blocks rigidbody in units per second. Default argument is starting block.
 
         wheel_angular = besiege:getAngularVelocity("WHEEL 7")
 
