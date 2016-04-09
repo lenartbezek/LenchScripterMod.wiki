@@ -181,8 +181,7 @@ Now we only need to set the slider value:
 besiege:setSliderValue("SPINNING 1", "SPEED", speed)
 ```
 
-The result is satisfying.  
-[![Result](https://img.youtube.com/vi/HlGw9eq-WvI/0.jpg)](https://www.youtube.com/watch?v=HlGw9eq-WvI)
+**[The result is satisfying.](https://gfycat.com/SneakyBrownGnat)**
 
 ### 3. First flight<a name="example3"></a>
 
