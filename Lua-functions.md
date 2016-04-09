@@ -50,6 +50,7 @@ Makes a block do the specified action for the duration of the frame. If you call
 
         besiege:action("CANNON 1", "SHOOT")
 
+Currently only supports games on Windows.
 
 ## Property functions<a name="property"></a>
 Following functions access blocks properties using additional property identifiers. You can get more information on property identifiers [here](https://github.com/lench4991/BesiegeScripterMod/wiki/Property-identifiers).
