@@ -7,7 +7,7 @@ It has a new [block identifying system](https://github.com/lench4991/BesiegeScri
 Thanks to [Rbtwrrr](http://forum.spiderlinggames.co.uk/forum/main-forum/besiege-early-access/modding/37479-rbtwrrr-scripter-lachcim-s-scripting-mod-revived-spaar-s-mod-loader-besiege-0-23) for making his source code available and enabling me to continue his work.
 
 ### Get started:
-[Here](https://github.com/lench4991/LenchScripterMod/wiki/Get-started) is a guide with three examples, taking you from the basics to advanced controllers.
+[Here](https://github.com/lench4991/LenchScripterMod/wiki/Getting-started) is a guide with three examples, taking you from the basics to advanced controllers.
 
 ### Documentation:
 * [Running scripts](https://github.com/lench4991/BesiegeScripterMod/wiki/Running-scripts): get started - how to run scripts
