@@ -81,7 +81,7 @@ end
 **besiege.onKeyHeld(number keyCode)**  
 This function is no longer part of the table. Change it to
 ```lua
-function onKeyHeld()
+function onKeyHeld(key)
     -- code executed on every frame a key is pressed
 end
 ```
@@ -89,7 +89,7 @@ end
 **besiege.onKeyDown(number keyCode)**  
 This function is no longer part of the table. Change it to
 ```lua
-function onKeyDown()
+function onKeyDown(key)
     -- code executed once when a key is pressed
 end
 ```
