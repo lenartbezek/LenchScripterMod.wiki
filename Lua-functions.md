@@ -182,7 +182,7 @@ Returns the center of mass, relative to the block's position as a vector.
 * **getMachineMass()**  
 Returns the mass of the machine.
 
-* **getMachineCenterOfMass()**
+* **getMachineCenterOfMass()**  
 Returns the world center of mass of the machine as a vector.
 
 ## Marks<a name="marks"></a>
