@@ -1,4 +1,18 @@
-To manipulate Besiege blocks, use methods in an object named `besiege`:
+### Contents
+* [Miscellaneous functions](#miscellaneous-functions)  
+* [Lua watchlist](#lua-watchlist)  
+* [Activating blocks](#activating-blocks)  
+* [Property functions](#property-functions)  
+* [Key functions](#key-functions)  
+* [Vector functions](#vector-functions)  
+  * [Miscellaneous](#miscelaneous)  
+  * [Block's transformation](#blocks-transformation)  
+  * [Block's rigid body](#blocks-rigid-body)
+* [Marks](#marks)
+* [Modded blocks](#modded-blocks)
+
+
+To manipulate Besiege blocks, use methods in an object named `besiege`.
 
 ## Miscellaneous functions<a name="miscellaneous"></a>
 
@@ -98,6 +112,8 @@ Examples:
 ```lua
 v = Vector3(1, 3, 5.3)
 besiege:log(v:ToString())
+v = v + Vector3(1, 0, 0)
+v = v * 3
 x_component = v.x
 m = v.magnitude
 angle = Vector3:Angle(a, b)
