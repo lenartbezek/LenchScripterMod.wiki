@@ -72,7 +72,7 @@ Throws an exception if the property is not found.
 
         is_automatic = besiege:setToggleMode("FLYING SPIRAL 3", "AUTOMATIC")
 
-* **getSliderValue(string blockId, string sliderName)**
+* **getSliderValue(string blockId, string sliderName)**  
 Used to get the slider value of various block properties.
 Throws an exception if the property is not found.
 
@@ -83,12 +83,12 @@ Functions `getSliderMin(...)` and `getSliderMax(...)` return the sliders editor 
 ## Key functions<a name="key"></a>
 Functions used to manipulate blocks key bindings do so with action identifiers. These are case insensitive and equal to the display name in the in-game key mapper window. For example, a wheel will have key bindings for `FORWARDS` and `REVERSE`.
 
-* **addKey(string blockId, string keyName, int keyValue)** 
+* **addKey(string blockId, string keyName, int keyValue)**  
 Used to add key binding to the blocks action, specified by key name.
 
         besiege:addKey("WHEEL 1", "FORWARDS", KeyCode.F)
 
-* **replaceKey(string blockId, string keyName, int keyValue)** 
+* **replaceKey(string blockId, string keyName, int keyValue)**  
 
 Used to replace the first key binding of the blocks action, specified by key name.
 
@@ -163,7 +163,7 @@ Returns the velocity vector of the blocks rigidbody in units per second. Default
         wheel_velocity = besiege:getVelocity("WHEEL 4")  
         wheel_vertical_velocity = wheel_velocity.y
 
-* **getAngularVelocity(string blockId)** 
+* **getAngularVelocity(string blockId)**  
 Returns the angular velocity vector of the blocks rigidbody in units per second. Default argument is starting block.
 
         wheel_angular = besiege:getAngularVelocity("WHEEL 7")
@@ -190,13 +190,13 @@ Returns the world center of mass of the machine as a vector.
 
 With the following functions, user can easily put a mark (small coloured sphere object) to a desired location.
 
-* **createMark(Vector3 pos)**
+* **createMark(Vector3 pos)**  
 Initializes and returns a Mark game object at the given position.
 
         mousepointer_location = besiege:getRaycastHit()
         mark = createMark(mousepointer_location)
 
-* **clearMarks()** 
+* **clearMarks()**  
 Clears all initialized marks.
 
 Marks can be manipulated by calling methods from their class.
