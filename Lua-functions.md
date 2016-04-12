@@ -89,7 +89,6 @@ Used to add key binding to the block's action, specified by key name.
         besiege:addKey("WHEEL 1", "FORWARDS", KeyCode.F)
 
 * **replaceKey(string blockId, string keyName, int keyValue)**  
-
 Used to replace the first key binding of the blocks action, specified by key name.
 
         besiege:replaceKey("WHEEL 1", "FORWARDS", KeyCode.F)
