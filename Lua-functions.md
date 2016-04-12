@@ -55,7 +55,7 @@ Currently only supports games on Windows.
 ## Property functions<a name="property"></a>
 Following functions access blocks properties using additional property identifiers. You can get more information on property identifiers [here](https://github.com/lench4991/BesiegeScripterMod/wiki/Property-identifiers).
 
-* **setToggleMode(string blockId, string toggleName, bool value)** 
+* **setToggleMode(string blockId, string toggleName, bool value)**  
 Used to toggle various block properties.
 
         besiege:setToggleMode("FLYING SPIRAL 3", "REVERSE", true)
@@ -78,13 +78,13 @@ Throws an exception if the property is not found.
 
         range = besiege:getSliderValue("FLAMETHROWER 2", "RANGE")
 
-Functions `getSliderMin(...)` and `getSliderMax(...)` return the sliders editor minimum and maximum values, but since you can assign any value with setSliderValue function, they are pratcically useless.
+Functions `getSliderMin(...)` and `getSliderMax(...)` return the slider's editor minimum and maximum values, but since you can assign any value with setSliderValue function, they are pratcically useless.
 
 ## Key functions<a name="key"></a>
 Functions used to manipulate blocks key bindings do so with action identifiers. These are case insensitive and equal to the display name in the in-game key mapper window. For example, a wheel will have key bindings for `FORWARDS` and `REVERSE`.
 
 * **addKey(string blockId, string keyName, int keyValue)**  
-Used to add key binding to the blocks action, specified by key name.
+Used to add key binding to the block's action, specified by key name.
 
         besiege:addKey("WHEEL 1", "FORWARDS", KeyCode.F)
 
@@ -158,13 +158,13 @@ Returns the right direction vector of the block. Default argument is starting bl
 Following functions require the block to have physics properties and thus cannot be called on blocks like Camera or Pin block.
 
 * **getVelocity(string blockId)**  
-Returns the velocity vector of the blocks rigidbody in units per second. Default argument is starting block.
+Returns the velocity vector of the block's rigidbody in units per second. Default argument is starting block.
 
         wheel_velocity = besiege:getVelocity("WHEEL 4")  
         wheel_vertical_velocity = wheel_velocity.y
 
 * **getAngularVelocity(string blockId)**  
-Returns the angular velocity vector of the blocks rigidbody in units per second. Default argument is starting block.
+Returns the angular velocity vector of the block's rigidbody in units per second. Default argument is starting block.
 
         wheel_angular = besiege:getAngularVelocity("WHEEL 7")
 
@@ -201,14 +201,14 @@ Clears all initialized marks.
 
 Marks can be manipulated by calling methods from their class.
 
-* move(Vector3 target)
-* setColor(Color c)
-* clear()
+* **move(Vector3 target)**
+* **setColor(Color c)**
+* **clear()**
 
 Example:
 ```lua
 m = createMark(Vector3(1, 1, 1))
-m:move(2, 2, 2)
+m:move(Vector3(2, 2, 2))
 m:setColor(Color(0, 1, 0)) --green
 m:clear()
 ```
