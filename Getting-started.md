@@ -1,6 +1,6 @@
 Hello and thank you for downloading my scripting mod!
 
-With this guide, I will try to show you how to get started using my scripting mod to control your creations by taking you through the process of making a few machines, starting very simple and going more advanced every time.
+With this guide, I will try to show you how to get started using my scripting mod. I will start with very simple examples with thorough explanation and continue to more advanced machines with only conceptual remarks.
 
 Examples:  
 1. [Writing your first script](#example1)  
@@ -11,7 +11,7 @@ Examples:
 
 As you probably noticed if you downloaded the mod, it comes with an example machine and script. The script comes in a separate folder called Scripts and has the same name as the machine, but with .lua extension. 
 
-This is how the mod finds the right script to run. It starts when you start the simulation.
+This is how the mod finds the right script to run. Save your machine, create a .lua file in Scripts folder with the same name and you're ready to go.
 
 ### 1. Writing your first script<a name="example1"></a>
 
