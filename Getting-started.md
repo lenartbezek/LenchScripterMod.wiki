@@ -11,6 +11,8 @@ Examples:
 
 As you probably noticed if you downloaded the mod, it comes with an example machine and script. The script comes in a separate folder called Scripts and has the same name as the machine, but with .lua extension. 
 
+![Finding the script file](http://puu.sh/oig6H/76478f91ea.png)
+
 This is how the mod finds the right script to run. Save your machine, create a .lua file in Scripts folder with the same name and you're ready to go.
 
 ### 1. Writing your first script<a name="example1"></a>
