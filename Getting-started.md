@@ -57,7 +57,7 @@ besiege:setSliderValue(right_wheel, "SPEED", 4)
 
 Try running the script. It's not what we want yet. We want the speed to change at the press of a key.
 
-For this, we need to write a function:
+To do this, we need to write a function:
 ```lua
 function onKeyDown(key)
     -- handle key press
@@ -101,20 +101,20 @@ Here's our machine:
 
 ***
 
-This time we will be controlling the slider values indirectly. We need to set just the right speed for the spinning block to turn to the desired angle, and then stop. We will be calculating the new speed on every frame, so we must put the code into the following function:
+This time we will be controlling the slider values indirectly. We need to set just the right speed for the spinning block to turn to the desired angle. We will be calculating the new speed on every frame, so we must put the code into the following function:
 ```lua
 function onUpdate()
     -- code that executes on every frame
 end
 ```
 
-But how do we know which way to turn? We need to know where we are steering first in order to adjust. Our steering angle is the difference between where the car is pointing and where the wheels are pointing.
+But to know what speed to apply to the block, we need to know where we are steering first in order to adjust. Our steering angle is the difference between where the car is pointing and where the wheels are pointing.
 
 ![Steering angle](http://puu.sh/o9W7H/9be777f6c6.jpg)
 
 ***
 
-We need car heading and steering block heading angles first. Good way to get them is by calling getEulerAngles(blockId).
+We need car heading and steering block heading angles. Good way to get them is by calling getEulerAngles(blockId).
 This method will return a vector of three angles, one for each axis (x, y, z) in range from 0 to 360.
 
 ```lua
@@ -170,12 +170,13 @@ end
 
 ***
 
-But before we reset `target_angle` to zero, we need to set the spinning blocks speed in a way for it to start turning towards the target angle.
-To keep it simple for now, let's just try substracting them. The maximum difference between the angles is 60, so if we divide it by 120, we will get maximum 0.5 speed slider value. That way we can keep the steering smooth.
+But before we reset `target_angle` to zero, we need to set the right speed to the spinning block for it to turn towards the target angle. To keep it simple for now, let's just try substracting them. The maximum difference between the angles is 60, so if we divide it by 120, we will get maximum 0.5 speed slider value. That way we can keep the steering smooth.
 
 ```lua
 speed = (steering_angle - target_angle)/120
 ```
+
+This way we convert the steering error into spinning block speed. If the angles match, the speed will be zero, meaning the spinning block will hold the angle. If the angles are off, the speed will be right to correct the angle.
 
 Now we only need to set the slider value:
 
@@ -227,7 +228,7 @@ function onKeyHeld(key)
 end
 ```
 
-As you see, we will be using `I` and `K` to move the target altitude. When the key is held, we will be moving it by 5 units per second. We get this by multiplying 5 with [Time.deltaTime](http://docs.unity3d.com/ScriptReference/Time-deltaTime.html).
+As you see, we will be using `I` and `K` to move the target altitude. When the key is held, we will be moving it by 5 units per second. We do this by multiplying 5 with [Time.deltaTime](http://docs.unity3d.com/ScriptReference/Time-deltaTime.html).
 
 Arrow keys will be controlling pitch and roll. Each will bank the drone for 7 degrees in it's direction.
 
@@ -235,7 +236,8 @@ Arrow keys will be controlling pitch and roll. Each will bank the drone for 7 de
 
 ***
 
-Same as before, first step is getting machine's parameters: angles and altitude. We need to convert them in a way to match our target values. Because we will be using more advanced control loop feedback mechanisms (controllers) than last time, we will also need the rate of change (speed) of the machine's parameters.  
+Same as before, the first step is getting machine's parameters: angles and altitude. We need to convert them so they match our target values. Because we will be using more advanced control loop feedback mechanisms (controllers) than last time, we will also need the rate of change (speed) of the machine's parameters.
+
 ```lua
 last_altitude = b:getPosition().y
 last_pitch = 0
@@ -257,7 +259,7 @@ function getMachineParameters()
 end
 ```
 
-With our machine and target parameters ready, it's time to program our controllers. Real drones do this by implementing [PID (proportional-integral-derivative) controller](https://en.wikipedia.org/wiki/PID_controller) and so will we.
+With our machine and target parameters ready, it's time to program our controllers. Real drones do this by implementing [PID (proportional-integral-derivative) controller](https://en.wikipedia.org/wiki/PID_controller) and so do we.
 
 ***
 
@@ -305,7 +307,8 @@ We implement similar controllers also for pitch and roll.
 
 Now it's time to apply new values.
 
-Altitude adjustment applies to all rotors equally. Every rotors new speed is now:  
+Altitude adjustment applies to all rotors equally. Positive pitch adjustment means the pitch angle is too big so the drone needs to be tilted forward. When doing that, the rear rotor speeds will be increased and the front decreased. That is why we put negative sign infront of pitch adjustment for front rotors. We do similarly for roll adjustment.
+ 
 ```lua
 front_left_speed = HOVER_SPEED + HOVER_SPEED * (altitude_adjustment - pitch_adjustment - roll_adjustment)
 front_right_speed = HOVER_SPEED + HOVER_SPEED * (altitude_adjustment - pitch_adjustment + roll_adjustment)
@@ -313,15 +316,13 @@ rear_left_speed = HOVER_SPEED + HOVER_SPEED * (altitude_adjustment + pitch_adjus
 rear_right_speed = HOVER_SPEED + HOVER_SPEED * (altitude_adjustment + pitch_adjustment + roll_adjustment)
 ```
 
-For roll and pitch, two of the rotors have negative sign infront of them. That's because to increase machine's pitch angle, we will decrease speed of rear rotors and increase the speed of front rotors for example.
-
 ***
 
 With all controllers in place, it is time to tune them.
 
 ![PID tuning](http://puu.sh/oaHeq/9deb411286.jpg)
 
-We watch how far the drone overshoots the target. We want the drone to reach the target as fast as possible, but minimalise the overshoot and the wobble that comes after it. Overshooting with altitude could prove extremely problematic, especially when trying to land the drone, as it would slam it into the ground. Overshooting with pitch or roll is more acceptable, as we want to keep good responsiveness of the controls.
+We watch how far the drone overshoots the target. We want the drone to reach the target as fast as possible, but minimise the overshoot and the wobble that comes after it. Overshooting with altitude could prove extremely problematic, especially when trying to land the drone, as it could slam it into the ground. Overshooting with pitch or roll is more acceptable as we want to keep good responsiveness of the controls.
 
 When tuning the pitch and roll controllers, we notice that it the drone sometimes starts shaking violently. It seems that the drone carries too much rotational inertia, so it just swings over the target value and then comes back with the same speed. To fix it, we will lower the `d_gain` parameter.
 
