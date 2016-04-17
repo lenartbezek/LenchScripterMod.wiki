@@ -30,6 +30,12 @@ This time runs independent of Unity engine, so it's useful for measuring if your
 * **getScaledTime()**  
 Used to get time in milliseconds from the start of the simulation, consistent with the in-game timescale slider. Use this for calculating velocity and rate of change.
 
+* **exists(string blockId)**  
+Used to check if the block is present in a physical form. Returns false on destroyed or intangible blocks.
+
+        if !besiege:exists("BOMB 1") then
+            besiege:log("Bomb has exploded.")
+
 ## Lua watchlist
 
 Instead of logging your debugging information to console, you can use the [Lua watchlist](https://github.com/lench4991/BesiegeScripterMod/wiki/Lua-watchlist).
