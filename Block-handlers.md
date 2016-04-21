@@ -5,7 +5,7 @@ rocket = besiege:getBlock("ROCKET 1") -- get block reference
 
 rocket:Launch() -- call methods
 rocket:action("LAUNCH") -- standard actions
-rocket:setSliderValue("POWER", 3) -- set properties
+rocket:setSliderValue("THRUST", 3) -- set properties
 has_fired = rocket:hasFired() -- additional block-specific functionality
 ```
 
