@@ -208,16 +208,16 @@ target_roll = 0
 
 function onKeyHeld(key)
     if key == KeyCode.UpArrow then
-        target_pitch = -7
+        target_pitch = 10
     end
     if key == KeyCode.DownArrow then
-        target_pitch = 7
+        target_pitch = -10
     end
     if key == KeyCode.LeftArrow then
-        target_roll = -7
+        target_roll = 10
     end
     if key == KeyCode.RightArrow then
-        target_roll = 7
+        target_roll = -10
     end
     if key == KeyCode.I then
         target_altitude = target_altitude + 5 * Time.deltaTime
@@ -230,7 +230,7 @@ end
 
 As you see, we will be using `I` and `K` to move the target altitude. When the key is held, we will be moving it by 5 units per second. We do this by multiplying 5 with [Time.deltaTime](http://docs.unity3d.com/ScriptReference/Time-deltaTime.html).
 
-Arrow keys will be controlling pitch and roll. Each will bank the drone for 7 degrees in it's direction.
+Arrow keys will be controlling pitch and roll. Each will bank the drone for 10 degrees in it's direction.
 
 ![Drone angles](http://puu.sh/oaNGc/6c43ce0183.jpg)
 
