@@ -53,20 +53,12 @@ vector.z
 ```
 Angles are no longer measured between two blocks positions, but rather from the block's own transformation. To get an angle between two blocks, you will need to get blocks individual angles and then calculate the difference.
 
-Note that this mod has two ways of getting angles from a block, one with getEulerAngles() that returns a vector, and one with individual functions like getYaw(). They do not return the same! Functions like getYaw() were intended for use on a starting block as a general rotation of your machine. If you build your machine facing the level, they will return proper values and you won't have to rotate them.
-
 **besiege.getYaw(number id1, number id2)**  
 **besiege.getPitch(number id2, number id2)**  
 **besiege.getRoll(number id2, number id2)**  
-``besiege:getEulerAngles(string blockId)``
-or  
-``besiege:getYaw(string blockId)"``
-or  
-``besiege:getPitch(string blockId)"``
-or  
-``besiege:getRoll(string blockId)"``
-or  
-``besiege:getHeading(string blockId)"``
+```lua
+besiege:getEulerAngles(string blockId)
+```
 
 ### Overridable functions
 
