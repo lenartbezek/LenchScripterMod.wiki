@@ -239,25 +239,24 @@ Arrow keys will be controlling pitch and roll. Each will bank the drone for 7 de
 Same as before, the first step is getting machine's parameters: angles and altitude. We need to convert them so they match our target values. Because we will be using more advanced control loop feedback mechanisms (controllers) than last time, we will also need the rate of change (speed) of the machine's parameters.
 
 ```lua
-last_altitude = b:getPosition().y
-last_pitch = 0
-last_roll = 0
-
-function getMachineParameters()
-    machine_altitude = b:getPosition().y
-    vertical_velocity = (machine_altitude - last_altitude) / Time.deltaTime
-
-    machine_pitch = b:getPitch()
-    pitch_velocity = (machine_pitch - last_pitch) / Time.deltaTime
-
-    machine_roll = b:getRoll()
-    roll_velocity = (machine_roll - last_roll) / Time.deltaTime
-
-    last_altitude = machine_altitude
-    last_pitch = machine_pitch
-    last_roll = machine_roll
-end
+position = b:getPosition()
+rotation = b:getEulerAngles()
+    
+machine_altitude = position.y
+vertical_velocity = (machine_altitude - last_altitude) / Time.deltaTime
+    
+machine_pitch = rotation.x
+pitch_velocity = Mathf.DeltaAngle(machine_pitch, last_pitch) / Time.deltaTime
+    
+machine_roll = rotation.z
+roll_velocity = Mathf.DeltaAngle(machine_roll, last_roll) / Time.deltaTime
+    
+last_altitude = machine_altitude
+last_pitch = machine_pitch
+last_roll = machine_roll
 ```
+
+Don't forget to initialize last_* variables at the start of the script.
 
 With our machine and target parameters ready, it's time to program our controllers. Real drones do this by implementing [PID (proportional-integral-derivative) controller](https://en.wikipedia.org/wiki/PID_controller) and so do we.
 
