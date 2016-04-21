@@ -3,10 +3,10 @@ Instead of specifying block's identifier on each function call, you can **use bl
 ```lua
 rocket = besiege:getBlock("ROCKET 1") -- get block reference
 
-rocket.Launch() -- call methods
-rocket.action("LAUNCH") -- standard actions
-rocket.setSliderValue("POWER", 3) -- set properties
-has_fired = rocket.hasFired() -- additional block-specific functionality
+rocket:Launch() -- call methods
+rocket:action("LAUNCH") -- standard actions
+rocket:setSliderValue("POWER", 3) -- set properties
+has_fired = rocket:hasFired() -- additional block-specific functionality
 ```
 
 # Base Block Handler
