@@ -1,4 +1,4 @@
-Instead of specifying block's identifier on each function call, you can **treat blocks as objects** and call their fields and methods. This approach allows for more block-specific functionality.
+Instead of specifying block's identifier on each function call, you can **use blocks like objects** and call their fields and methods. This approach allows for more block-specific functionality.
 
 ```lua
 rocket = besiege:getBlock("ROCKET 1") -- get block reference
@@ -139,6 +139,67 @@ Returns the center of mass, relative to the block's position as a vector.
         -- to transform it into world center of mass:
         cannon_world_com = cannon_com + besiege:getPosition("CANNON 1")
 
+# Derived Block Handlers
+Following classes extend the base block handler's functionality with additional methods.
+
+### Cannon
+(Cannon, Shrapnel Cannon)
+
+* **_void_ Shoot()**  
+
+### Cog
+(Wheel, Large wheel, Powered Cog)
+
+* **_void_ SetInput(_float_ value=1)**  
+Sets input value of the cog for the duration of the frame, making it rotate. Default value 1 makes it rotate forwards with normal speed.
+
+### Decoupler
+
+* **_void_ Explode()**  
+Explodes the joint.
+
+### Flamethrower
+
+* **_void_ Ignite()**  
+Ignites the flamethrower.
+
+* **_void_ setRemainingTime(_float_ t)**  
+Sets the remaining burning time of the flamethrower in seconds.
+
+* **_float_ getRemainingTime()**  
+Returns the remaining burning time of the flamethrower in seconds.
+
+### Flying Spiral
+
+* **_void_ Spin()**  
+
+### Grabber
+
+* **_void_ Detach()**  
+
+### Grenade
+
+* **_void_ Detonate()**  
+
+### Piston
+
+* **_void_ Extend()**  
+
+### Rocket
+
+* **_void_ Launch()**  
+* **_bool_ hasFired()**  
 
 
+### Steering
+(Steering Hinge, Steering)
 
+* **_void_ SetInput(_float_ value=1)**  
+Sets input value of the steering for the duration of the frame, making it rotate. Default value 1 makes it rotate left with normal speed.
+
+* **_float_ GetAngle()**  
+Returns the angle of the joint.
+
+### Water Cannon
+
+* **_void_ Shoot()**  
