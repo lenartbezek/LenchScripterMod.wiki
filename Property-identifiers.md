@@ -8,7 +8,7 @@ Incomplete table of blocks and their properties:
 
 | Block               | Toggle                                         | Slider                                          | Action               |
 |---------------------|------------------------------------------------|-------------------------------------------------|----------------------|
-| WHEEL               | AUTOMATIC<br> TOGGLE MODE<br> AUTO-BRAKE       | SPEED                                           | FORWARDS<br> REVERSE |
+| WHEEL<br> LARGE WHEEL<br> POWERED COG | AUTOMATIC<br> TOGGLE MODE<br> AUTO-BRAKE       | SPEED                                           | FORWARDS<br> REVERSE |
 | PISTON              | TOGGLE MODE                                    | SPEED                                           | EXTEND               |
 | STEERING            |                                                | ROTATION SPEED                                  | LEFT<br> RIGHT       |
 | STEERING HINGE      | LIMIT ANGLE                                    | ROTATION SPEED                                  | LEFT<br> RIGHT       |
