@@ -16,3 +16,4 @@ Thanks to [Rbtwrrr](http://forum.spiderlinggames.co.uk/forum/main-forum/besiege-
 * [Property identifiers](https://github.com/lench4991/BesiegeScripterMod/wiki/Property-identifiers): how to select block properties
 * [Porting from Rbtwrrr's and Lachcim's mods](https://github.com/lench4991/BesiegeScripterMod/wiki/Porting-from-Rbtwrrr's-and-Lachcim's-mods): list of all changes
 * [Lua watchlist](https://github.com/lench4991/BesiegeScripterMod/wiki/Lua-watchlist): how to debug your script
+* [Block handlers](https://github.com/lench4991/LenchScripterMod/wiki/Block-handlers): objective-oriented approach
