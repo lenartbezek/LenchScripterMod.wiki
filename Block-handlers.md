@@ -197,6 +197,10 @@ Returns the remaining burning time of the flamethrower in seconds.
 * **_void_ SetInput(_float_ value=1)**  
 Sets input value of the steering for the duration of the frame, making it rotate. Default value 1 makes it rotate left with normal speed.
 
+* **_float_ SetAngle(_float_ angle)**  
+Makes the joint move to the desired angle.
+Calling SetInput() or action() will interrupt this movement.
+
 * **_float_ GetAngle()**  
 Returns the angle of the joint.
 
