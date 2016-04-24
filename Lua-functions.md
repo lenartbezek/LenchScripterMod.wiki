@@ -146,7 +146,7 @@ Return the coordinates of the block in a vector. Default argument is starting bl
         rocket_pos_x = rocket_pos_vector3.x
 
 * **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ getEulerAngles(_string_ blockId)**  
-Returns the euler angles vector of the specified block, respective to the blocks forward, right, up vectors. If no argument is used, starting block is used. Values are returned in ranges 0-360 or 0-2*PI.
+Returns the euler angles vector of the specified block. If no argument is used, starting block is used. Values are returned in ranges 0-360 or 0-2*PI.
 
         rotation = besiege:getEulerAngles('PROPELLER 4')
 
