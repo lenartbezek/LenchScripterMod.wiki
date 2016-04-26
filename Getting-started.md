@@ -99,7 +99,7 @@ left_hinge = besiege:getBlock("STEERING HINGE 1")
 right_hinge = besiege:getBlock("STEERING HINGE 2")
 ```
 
-The `getBlock()` function finds the block by it's identifier and returns the block handler object. Variables `left_hinge` and `right_hinge` now contain objects representing our left and right steering hinges. This way, we can use [features only steering blocks have](https://github.com/lench4991/LenchScripterMod/wiki/Block-handlers#steering), like the `left_hinge:SetAngle(_float_ angle)`.
+The `getBlock()` function finds the block by it's identifier and returns the block handler object. Variables `left_hinge` and `right_hinge` now contain objects representing our left and right steering hinges. This way, we can use [features only steering blocks have](https://github.com/lench4991/LenchScripterMod/wiki/Block-handlers#steering), like the `left_hinge:SetAngle(angle)`.
 
 ***
 
