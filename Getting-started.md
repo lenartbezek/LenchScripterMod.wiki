@@ -5,7 +5,7 @@ With this guide, I will try to show you how to get started using my scripting mo
 Examples:  
 1. [Writing your first script](#1-writing-your-first-script)  
 2. [Something useful](#2-something-useful)  
-3. [Controlling anything](#3-controlling-anything)
+3. [Controlling anything](#3-controlling-anything)  
 4. [First flight](#4-first-flight)  
 
 ### How it works
