@@ -5,7 +5,8 @@ With this guide, I will try to show you how to get started using my scripting mo
 Examples:  
 1. [Writing your first script](#1-writing-your-first-script)  
 2. [Something useful](#2-something-useful)  
-3. [First flight](#3-first-flight)  
+3. [Controlling anything](#3-controlling-anything)
+4. [First flight](#4-first-flight)  
 
 ### How it works
 
@@ -15,7 +16,7 @@ As you probably noticed if you downloaded the mod, it comes with an example mach
 
 This is how the mod finds the right script to run. Save your machine, create a .lua file in Scripts folder with the same name and you're ready to go.
 
-### 1. Writing your first script<a name="example1"></a>
+### 1. Writing your first script
 
 Let's make something simple. We want a vehicle that can run at different speeds. We will do this by setting it's wheel's speed sliders in the script.
 
@@ -87,17 +88,63 @@ There we go. We can now change the speed of the car while driving it!
 Want to see how the speed changes? Press `Ctrl+I` to open the Lua Watclist, type `v` into the field and press add.
 You can now see the variable value and even change it by clicking on it.
 
-### 2. Something useful<a name="example2"></a>
-
-That was just to get the feeling. Now let's make something actually worth the effort.
+### 2. Something useful
 
 You know how nice it would be sometimes if steering hinges reset their angle when you stopped pressing the key? We can make that!
 
-Except we won't be using steering hinges. To simpify things, we'll just use something we can control with a single variable - a spinning block. If we want it to hold still, we can just set it's speed to zero, and we can change the direction of the spin by setting positive or negative speed.
+After the recent updates, you can set the angle of the steering hinge or steering wheel with it's `SetAngle()` method. But to access such block-specific functionality, we need to use block objects.
+
+```lua
+left_hinge = besiege:getBlock("STEERING HINGE 1")
+right_hinge = besiege:getBlock("STEERING HINGE 2")
+```
+
+The `getBlock()` function finds the block by it's identifier and returns the block handler object. Variables `left_hinge` and `right_hinge` now contain objects representing our left and right steering hinges. This way, we can use [features only steering blocks have](https://github.com/lench4991/LenchScripterMod/wiki/Block-handlers#steering), like the `left_hinge:SetAngle(_float_ angle)`.
+
+***
+
+Like in the previous example, we will create a variable for the angle of the hinges. We need to initialize it at the start of the script by typing `angle = 0`.
+
+But unlike last time, we need to update the angle value on every frame, not only when key is pressed. That is why we set the angle of the hinges in the onUpdate function body.
+
+```lua
+angle = 0
+
+function onUpdate()
+    left_hinge:SetAngle(angle)
+    right_hinge:SetAngle(angle)
+    angle = 0
+end
+```
+
+***
+
+Now we just need to handle key presses. If the LeftArrow key is held down, the angle is 40, and when RightArow is held down, it's inverted.
+
+```lua
+function onKeyHeld(key)
+    if key == KeyCode.LeftArrow then
+        angle = 40
+    end  
+    if key == KeyCode.RightArrow then
+        angle = -40
+    end  
+end 
+```
+***
+
+Wonder why we need to type `angle = 0` at the start of the script, and then again at the end of the onUpdate() function body? Take a look at this flowchart:
+
+![Flowchart](http://puu.sh/owntv/71afa34150.png)
+
+There you go, steering hinges that return to their initial angle.
+
+### 3. Controlling anything
+
+Now let's try do the same thing, but with a spinning block. This way we'll show how to control any part of the machine, be it angle of the spinning block, speed of the propeller, thrust of a rocket or anything else.
 
 Here's our machine:  
 ![Steering machine](http://puu.sh/o9VLs/27c575f36e.jpg)
-
 
 ***
 
@@ -186,7 +233,7 @@ besiege:setSliderValue("SPINNING 1", "SPEED", speed)
 
 **[The result is satisfying.](https://gfycat.com/SneakyBrownGnat)**
 
-### 3. First flight<a name="example3"></a>
+### 4. First flight<a name="example3"></a>
 
 You should be able to do some real scripting by now. And that's what we're going to do.
 
@@ -199,7 +246,7 @@ First, find out at what speed of the spinning blocks the drone hovers at the sam
 
 ***
 
-Similarly to the steering example, we will be matching drones parameters to our target parameters and then adjusting the input with a bit more complex controllers. Let's start by defining target variables and handling input for pitch, roll and altitude.
+Similarly to the previous example, we will be matching drones parameters to our target parameters and then adjusting the input with a bit more complex controllers. Let's start by defining target variables and handling input for pitch, roll and altitude.
 
 ```lua
 target_altitude = 0
