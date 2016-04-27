@@ -5,9 +5,9 @@
 * [Property functions](#property-functions)  
 * [Key functions](#key-functions)  
 * [Vector functions](#vector-functions)  
-  * [Miscellaneous](#miscelaneous)  
   * [Block's transformation](#blocks-transformation)  
   * [Block's rigid body](#blocks-rigid-body)
+* [Raycasting](#raycasting)
 * [Marks](#marks)
 * [Modded blocks](#modded-blocks)
 
