@@ -110,7 +110,7 @@ Clears all key bindings for the specified action.
 
         besiege:clearKeys("ROCKET 1", "LAUNCH")
 
-## Vector functions<a name="vector"></a>
+## Vector functions
 Following functions that return a vector do so using [UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html).  
 You can call any of its C# fields and methods through NLua reflection.
 
@@ -124,11 +124,6 @@ x_component = v.x
 m = v.magnitude
 angle = Vector3:Angle(a, b)
 ```
-
-### Miscelaneous
-
-* **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ getRaycastHit()**  
-Returns the point where mouse cursor is pointing in a form of a vector.
 
 * **useDegrees()** and **useRadians()**  
 Used to toggle between using degrees or radians. Degrees are used by default.  
@@ -191,9 +186,21 @@ Returns the mass of the machine.
 * **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ getMachineCenterOfMass()**  
 Returns the world center of mass of the machine as a vector.
 
-## Marks<a name="marks"></a>
+## Raycasting
+You can raycast (get the location where your mouse is pointing) using the following functions.
 
-With the following functions, user can easily put a mark (small coloured sphere object) to a desired location.
+* **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ getRaycastHit()**  
+Returns the point where mouse cursor is pointing in a form of a vector.
+
+* **_TrackedCollider_ getRaycastCollider()**  
+Returns a TrackedCollider object, containing information about the hit collider. Useful for tracking moving objects. You can get it's position with it's hit offset by calling getPosition() method. If the collider was destroyed and no longer exists, getPosition() will return it's last known position. You can check if the collider still exists by calling exists() method.
+
+        tc = besiege:getRaycastCollider()
+        pos = tc:getPosition()
+        still_exists = tc:exists()
+
+## Marks
+With the following functions, you can easily put a mark (small coloured sphere object) to a desired location, to help you visualise and debug your scripts.
 
 * **_Mark_ createMark(_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ pos)**  
 Initializes and returns a Mark game object at the given position.
