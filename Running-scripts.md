@@ -6,7 +6,9 @@ The scripts starts executing at the start of simulation and ends at the end of i
 
 `onFixedUpdate()` is called on every frame at a fixed rate.
 
-`onKeyDown(key)` is called once for every keypress.
+`onKeyDown(key)` is called once for every key press.
+
+`onKeyUp(key)` is called once when a key is released
 
 `onKeyHeld(key)` is called every frame a key is held.
 
