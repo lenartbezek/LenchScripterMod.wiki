@@ -87,13 +87,16 @@ end
 ```
 
 **besiege.onKeyUp(number keyCode)**  
-Does not exist in this mod.
+```lua
+function onKeyUp(key)
+    -- code executed once when a key is released
+end
+```
 
 **besiege.keyCodes**  
-The table containing key codes is renamed to resemble UnityEngine.KeyCode.  
-Access them like so:
+You have access to [UnityEngine.KeyCode](http://docs.unity3d.com/ScriptReference/KeyCode.html) enumerations through Lua reflection.
 ```lua
-KeyCode.T
-KeyCode.UpArrow
-KeyCode.LeftShift
+if key == KeyCode.K then
+     -- handle K key
+end
 ```
