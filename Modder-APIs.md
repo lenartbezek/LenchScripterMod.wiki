@@ -1,4 +1,5 @@
 This documentation is meant for modders to integrate their mods with this scripting mod.
+For these to work, the mod needs to be loaded and enabled by the Mod Loader, although Lua can be disabled in the settings menu or through the API if you do not want it executing scripts.
 
 # LenchScripter namespace
 
