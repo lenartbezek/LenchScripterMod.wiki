@@ -12,8 +12,11 @@ has_fired = rocket:hasFired() -- additional block-specific functionality
 # Base Block Handler
 Every block will have the following fields and methods. These methods have the same signatures as the static functions from `besiege` wrapper documented on [Lua functions](https://github.com/lench4991/LenchScripterMod/wiki/Lua-functions) page, except for their first block identifier argument, which is now the block handler instance.
 
-* **_string_ blockName**  
+* **_string_ BlockName**  
 This field contains the block name. Can be modified and is used for debugging purposes.
+
+* **_int_ BlockType**  
+This field contains the block type ID.
 
 * **_bool_ exists()**  
 Used to check if the block is present in a physical form. Returns false on destroyed or intangible blocks.
