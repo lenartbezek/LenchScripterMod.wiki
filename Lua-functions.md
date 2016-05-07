@@ -9,7 +9,6 @@
   * [Block's rigid body](#blocks-rigid-body)
 * [Raycasting](#raycasting)
 * [Marks](#marks)
-* [Modded blocks](#modded-blocks)
 
 
 To manipulate Besiege blocks, use methods in an object named `besiege`.
@@ -43,6 +42,12 @@ Read more [on the Block handlers page](https://github.com/lench4991/LenchScripte
 ## Lua watchlist
 
 Instead of logging your debugging information to console, you can use the [Lua watchlist](https://github.com/lench4991/BesiegeScripterMod/wiki/Lua-watchlist).
+
+* **_void_ watch(_string_ name)**  
+Adds a global variable to the watchlist.
+
+        x = 3
+        besiege:watch("x")
 
 * **_void_ watch(_string_ name, _System.Object_ value)**  
 Reports the value to the watchlist under the specified display name.
@@ -224,24 +229,3 @@ m:move(Vector3(2, 2, 2))
 m:setColor(Color(0, 1, 0)) --green
 m:clear()
 ```
-
-## Modded blocks<a name="modded"></a>
-
-If you use a modded block with TGYD's BlockLoader, you can access it's public methods through his BlockScript object.
-
-        my_mod_blockscript:MyPublicMethod()
-
-* **_BlockScript_ getBlockScript(_string_ blockId)**  
-Returns the modded block's BlockScript object. If the block is not modded, throws an exception.
-
-        drum = besiege:getBlockScript("WAR DRUM 1")
-        time = 0
-        
-        function onUpdate()
-            --- strike drum every second
-            time = time + Time.deltaTime
-            if time > 1 then
-                drum:StrikeDrum()
-                time = time - 1
-            end
-        end
