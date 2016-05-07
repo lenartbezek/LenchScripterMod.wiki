@@ -6,8 +6,11 @@ It can access global Lua variables by name. Local variables can be reported thro
 besiege:watch("Display name:", variable)
 ```
 
-Global variables can be edited. If you wish to report a global variable through script and be able to edit it, you must report it with it's name as display name.
+Global variables can be edited. If you wish to report a global variable through script and be able to edit it, you must report it with it's name as display name
 ```lua
+global_variable = 123
+besiege:watch("global_variable")
+-- or
 besiege:watch("global_variable", global_variable)
 ```
 
