@@ -27,21 +27,6 @@ Makes a block do the specified action for the duration of the frame. If you call
 
         cannon:action("SHOOT")
 
-* **_BlockScript_ getBlockScript(string blockId)**  
-Returns the modded block's BlockScript object. If the block is not modded, throws a `NotSupportedException`.
-
-        drum_bs = drum:getBlockScript()
-        time = 0
-        
-        function onUpdate()
-            -- strike drum every second
-            time = time + Time.deltaTime
-            if time > 1 then
-                drum_bs:StrikeDrum()
-                time = time - 1
-            end
-        end
-
 ## Property methods
 Following functions access blocks properties using additional property identifiers. You can get more information on property identifiers [here](https://github.com/lench4991/BesiegeScripterMod/wiki/Property-identifiers). If the property is not found, they throw a `PropertyNotFoundException`.
 
@@ -184,6 +169,8 @@ Returns the remaining burning time of the flamethrower in seconds.
 ### Piston
 
 * **_void_ Extend()**  
+* **_void_ SetPosition(_float_ t)**  
+Moves the piston to the position between fully compressed and extended positions. 0 for fully compressed and 1 for fully extended, or vice-versa if the piston is flipped (extended by default).
 
 ### Rocket
 
@@ -207,3 +194,8 @@ Returns the angle of the joint.
 ### Water Cannon
 
 * **_void_ Shoot()**  
+
+### [Automatron (by spaar)](http://forum.spiderlinggames.co.uk/forum/main-forum/besiege-early-access/modding/41665)
+
+* **_void_ Activate()**  
+Triggers Automatron's actions.
