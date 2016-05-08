@@ -1,5 +1,29 @@
 This documentation is meant for modders to integrate their mods with this scripting mod.
-For these to work, the mod needs to be loaded and enabled by the Mod Loader, although Lua can be disabled in the settings menu or through the API if you do not want it executing scripts.
+
+* If you need your mod activating blocks during simulation, but don't want to simulate key presses or implement your own reflection code, using these APIs is a good way to do it. Full documentation on Block handlers [here](https://github.com/lench4991/LenchScripterMod/wiki/Block-handlers).
+
+        using LenchScripter;
+        using LenchScripter.Blocks;
+        
+        Piston myPiston = BlockHandlers.GetBlock(myBlockBehaviour) as Piston;
+        myPiston.Extend()
+        myPiston.setSliderValue("SPEED", 2)
+
+* If you want your custom block to have it's own Block handler with special functionality, you can derive one of the classes in LenchScripter.Blocks namespace. View base class source [here](https://github.com/lench4991/LenchScripterMod/blob/master/LenchScripterMod/Blocks/Block.cs). Automatron example [here](https://github.com/lench4991/LenchScripterMod/blob/master/LenchScripterMod/Blocks/Automatron.cs). Your class will be passed to Lua script through besiege:getBlock() function.
+
+        public class MyBlockHandler : Block
+        {
+        // Override virtual methods
+        }
+        
+        // Add or replace block handler type for your desired block type
+        // Handlers are initialised at the start of the simulation
+        AddBlockHandler(410, typeof(Automatron)) // adds Automatron handler
+        AddBlockHandler(59, typeof(MyBlockHandler)) // replaces Rocket(59) handler with MyBlockHandler
+
+* If you need to interact with Lua environment, you can use methods from the LenchScripter.Lua namespace. Complete documentation below.
+
+For these APIs to work, the mod needs to be loaded and enabled by the Mod Loader, although Lua can be disabled in the settings menu or through the API if you do not want it executing scripts.
 
 # LenchScripter namespace
 
@@ -13,7 +37,7 @@ Retrieve the Block handler for the block with given identifier (GUID or sequenti
 * **_Block_ GetBlock(_BlockBehaviour_ bb)**  
 Retrieve the Block handler for the given BlockBehaviour script. 
 
-* **_List<Block>_ GetBlocks()**  
+* **_List\<Block\>_ GetBlocks()**  
 Retrieve all initialized Block handlers. 
 
 * **_void_ AddBlockHandler(_int_ BlockType, Type BlockHandler)**  
