@@ -19,9 +19,9 @@ This documentation is meant for modders to integrate their mods with this script
         // Add or replace block handler type for your desired block type
         // Handlers are initialised at the start of the simulation
         AddBlockHandler(410, typeof(Automatron)) // adds Automatron handler
-        AddBlockHandler(59, typeof(MyBlockHandler)) // replaces Rocket(59) handler with MyBlockHandler
+        AddBlockHandler(59, typeof(MyBlockHandler)) // replaces Rocket(59) handler
 
-* If you need to interact with Lua environment, you can use methods from the LenchScripter.Lua namespace. Complete documentation below.
+* If you need to interact with Lua environment, you can use methods from the LenchScripter.Lua class. Complete documentation below.
 
 For these APIs to work, the mod needs to be loaded and enabled by the Mod Loader, although Lua can be disabled in the settings menu or through the API if you do not want it executing scripts.
 
