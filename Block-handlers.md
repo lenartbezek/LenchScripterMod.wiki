@@ -184,7 +184,7 @@ Moves the piston to the position between fully compressed and extended positions
 (Spring, Rope and Winch)
 
 * **_void_ SetInput(_float_ rate)**  
-The rate at which to contract the spring or rope.
+Contracts the spring or rope at a given rate.
 Unwinds if the rate is negative.
 * **_void_ Contract()**  
 * **_void_ Wind()**  
