@@ -180,6 +180,15 @@ Moves the piston to the position between fully compressed and extended positions
 * **_void_ Launch()**  
 * **_bool_ hasFired()**  
 
+### Spring
+(Spring, Rope and Winch)
+
+* **_void_ SetInput(_float_ rate)**  
+The rate at which to contract the spring or rope.
+Unwinds if the rate is negative.
+* **_void_ Contract()**  
+* **_void_ Wind()**  
+* **_void_ Unwind()**  
 
 ### Steering
 (Steering Hinge, Steering)
