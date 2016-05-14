@@ -36,7 +36,7 @@ The second identifier is the block's GUID. This one will not change unless you d
 Let's say we decide to use GUIDs. At the beginning of the script we can save them in a variable to avoid typing them again.
 
 ```lua
-left_wheel = "9d771b0d-d61c-4f35-a4bb-8f5f8-daad308"
+left_wheel = "9d771b0d-d61c-4f35-a4bb-8f5f8daad308"
 right_wheel = "7b700250-b1fd-4aae-834e-c1db9f8b5d8e"
 ```
 
