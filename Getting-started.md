@@ -26,11 +26,8 @@ If you looked around in [Lua functions page](https://github.com/lench4991/LenchS
 ***
 
 The first argument to the function is `blockId`, or block identifier. It specifies which block we want to manipulate.  
-To get the blocks identifier, you must open the console by pressing `Ctrl+K` by default.  
-Then, point at the wheel and press `Left Shift`. You will see something like this:
-![Block identifiers](http://puu.sh/o9N5p/759201600b.jpg)
-
-`WHEEL 1 	 7b700250-b1fd-4aae-834e-c1db9f8b5d8e`
+To get the blocks identifier, point at a block and press `LeftShift`. You will see the this.
+![Block identifiers](http://puu.sh/oS2z6/97d746e484.jpg)
 
 These are actually two block identifiers for the same block. You can use either of those. The first one (name + number) is the sequential identifier. It's the most simple way to select your block, but you must be careful because it's number might change if you place more wheels.
 
@@ -39,7 +36,7 @@ The second identifier is the block's GUID. This one will not change unless you d
 Let's say we decide to use GUIDs. At the beginning of the script we can save them in a variable to avoid typing them again.
 
 ```lua
-left_wheel = "eddb3c49-94b2-4cb7-b304-b7108e214694"
+left_wheel = "9d771b0d-d61c-4f35-a4bb-8f5f8-daad308"
 right_wheel = "7b700250-b1fd-4aae-834e-c1db9f8b5d8e"
 ```
 
