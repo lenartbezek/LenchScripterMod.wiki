@@ -44,3 +44,7 @@ function onKeyHeld(key)
     end
 end
 ```
+
+Script options can be accessed through the Lua Script Options window (default Ctrl+U).
+
+![Lua Script Options](http://puu.sh/oS2L4/d577538b96.jpg)
