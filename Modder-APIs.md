@@ -31,8 +31,8 @@ Contains Main APIs.
 
 ## BlockHandlers class
 
-* **_Block_ GetBlock(_string_ BlockID)**  
-Retrieve the Block handler for the block with given identifier (GUID or sequential identifier). 
+* **_Block_ GetBlock(_System.Guid_ BlockGUID)**  
+Retrieve the Block handler for the block with with it's GUID. 
 
 * **_Block_ GetBlock(_BlockBehaviour_ bb)**  
 Retrieve the Block handler for the given BlockBehaviour script. 
@@ -42,6 +42,12 @@ Retrieve all initialized Block handlers.
 
 * **_void_ AddBlockHandler(_int_ BlockType, Type BlockHandler)**  
 Add custom BlockHandler to be initialized for blocks of the specified BlockType (Block ID). Must derive from LenchScripter.Blocks.Block base class. 
+
+* **_event_ OnInitialisation()**  
+Is called when block handlers are initialised, that is on first frame of the start of the simulation. Use this event to make sure your mod uses block handlers after they have been created.
+
+* **_bool_ Initialised**  
+Returns whether block handlers are currently initialised. Will be true during simulation.
 
 ## Lua class
 
