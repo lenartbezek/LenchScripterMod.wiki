@@ -11,8 +11,8 @@ Includes an API for modders and enabling integration with other mods.
 ### Documentation:
 * [Running scripts](https://github.com/lench4991/BesiegeScripterMod/wiki/Running-scripts): get started - how to run scripts
 * [Block identifiers](https://github.com/lench4991/BesiegeScripterMod/wiki/Block-identifiers): how to select blocks
-* [Lua functions](https://github.com/lench4991/BesiegeScripterMod/wiki/Lua-functions): all functions available in besiege object
+* [Block handlers](https://github.com/lench4991/LenchScripterMod/wiki/Block-handlers): manipulating blocks
+* [Functions](https://github.com/lench4991/BesiegeScripterMod/wiki/Functions): all functions available in Besiege object
 * [Property identifiers](https://github.com/lench4991/BesiegeScripterMod/wiki/Property-identifiers): how to select block properties
-* [Porting from Rbtwrrr's and Lachcim's mods](https://github.com/lench4991/BesiegeScripterMod/wiki/Porting-from-Rbtwrrr's-and-Lachcim's-mods): list of all changes
-* [Lua watchlist](https://github.com/lench4991/BesiegeScripterMod/wiki/Lua-watchlist): how to debug your script
-* [Block handlers](https://github.com/lench4991/LenchScripterMod/wiki/Block-handlers): object-oriented approach
+* [Watchlist](https://github.com/lench4991/BesiegeScripterMod/wiki/Watchlist): how to debug your script
+* [API for modders](https://github.com/lench4991/LenchScripterMod/wiki/Modder-APIs)
