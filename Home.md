@@ -15,4 +15,3 @@ Includes an API for modders and enabling integration with other mods.
 * [Functions](https://github.com/lench4991/BesiegeScripterMod/wiki/Functions): all functions available in Besiege object
 * [Property identifiers](https://github.com/lench4991/BesiegeScripterMod/wiki/Property-identifiers): how to select block properties
 * [Watchlist](https://github.com/lench4991/BesiegeScripterMod/wiki/Watchlist): how to debug your script
-* [API for modders](https://github.com/lench4991/LenchScripterMod/wiki/Modder-APIs)
