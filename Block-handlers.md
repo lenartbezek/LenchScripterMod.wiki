@@ -3,7 +3,7 @@ Instead of specifying block's identifier on each function call, you can **use bl
 ```python
 rocket = Besiege.GetBlock("ROCKET 1") # get block reference
 
-rocket:Launch() # call methods
+rocket.Launch() # call methods
 rocket.Sction("LAUNCH") # standard actions
 rocket.SetSliderValue("THRUST", 3) # set properties
 has_fired = rocket.HasFired() # additional block-specific functionality
