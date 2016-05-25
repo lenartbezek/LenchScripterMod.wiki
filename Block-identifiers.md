@@ -5,8 +5,8 @@ Block identifier is a case insensitive string, made of a blocks name and his seq
 Examples:
 
 * `STARTING BLOCK 1`
-* `Flamethrower 17`
-* `simple rope + winch 3`
+* `FLAMETHROWER 17`
+* `SIMPLE ROPE + WINCH 3`
 
 ### Identifying blocks with their GUIDs:
 
@@ -17,3 +17,5 @@ Examples:
 * `f987a650-2e7d-4f73-b2a5-84798506ad4e`
 
 **To view blocks identifiers, press LeftShift while pointing at them.**
+
+![image](https://camo.githubusercontent.com/b34215507ba46b99b36e0f485dd09442e44a21a4/687474703a2f2f7075752e73682f6f53327a362f393764373436653438342e6a7067)
