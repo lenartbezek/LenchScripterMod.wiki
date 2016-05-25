@@ -1,3 +1,5 @@
+### This guide is not yet updated to v2.0.0 release and thus not compatible with the latest release
+
 Hello and thank you for downloading my scripting mod!
 
 With this guide, I will try to show you how to get started using my scripting mod. I will start with very simple examples with thorough explanation and continue to more advanced machines with only conceptual remarks.
