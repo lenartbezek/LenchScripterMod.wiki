@@ -1,50 +1,84 @@
-The Mod looks for scripts to load in the /Besiege_Data/Scripts subfolder of your game's directory. Scripts are bound to their machines by sharing the same filename (with a different extension), so name your script file like this: \<machine name>.lua. The game decides which script to load by looking at the last saved/loaded machine's name, so make sure to save your machine first if you're building from scratch.
+## Script engine
 
-The scripts starts executing at the start of simulation and ends at the end of it.
+Scripts are run by IronPython 2.7.5 engine, which is an implementation of [Python 2.7](https://docs.python.org/2.7/).
 
-`onUpdate()` is called on every frame.
+## Script source
 
-`onFixedUpdate()` is called on every frame at a fixed rate.
+The mod can run scripts embedded in machine save file or external scripts in .py files. You can choose between script sources through Script Options window (Ctrl+U).
 
-`onKeyDown(key)` is called once for every key press.
+![script options](http://puu.sh/p4O7H/4e192ecbbe.jpg)
 
-`onKeyUp(key)` is called once when a key is released
+* **Script file**  
+Use this input field to select which script file you want to run. You can enter absolute or relative path. Extension can be omitted. The checkmark shows you if the script file has been found.
 
-`onKeyHeld(key)` is called every frame a key is held.
+* **Script source**  
+Use these toggle buttons to choose between running code from machine save file (.bsg) or external script file (.py)
+
+* **Import**  
+Toggle this to embed the script file in the machine file. Code gets saved next time when you save the machine.
+
+* **Export**  
+Use this to save embedded code to a script file for editing. Checkmark shows you if machine currently contains embedded code.
+
+The scripts starts executing at the start of simulation and ends at the end of it. If you do not want scripts executing, turn off the toggle in the settings menu.
+
+![settings](http://puu.sh/p4Od2/f50933f107.jpg)
+
+## Script structure
+
+At the start of the simulation, the script gets compiled and executed.
+
+Following functions are later called by the mod:
+
+* **Update**  
+Gets called at every frame of the simulation. Use this for reading input and manipulating blocks.
+
+* **FixedUpdate**  
+Gets called at every frame of the simulation at a fixed rate. Use this if you need your program to run independent of in-game timescale slider or framerate.
 
 Example script:
 
-```lua
+```python
 
-wheel_id = "WHEEL 1"
+wheel = Besiege.GetBlock("WHEEL 1")
 direction = 1
-speed = 0
 
-besiege:setToggleMode(wheel_id, "AUTOMATIC", true)
+wheel.SetToggleMode("AUTOMATIC", True)
 
-function onUpdate()
-    -- updates the speed on every frame
-    besiege:setSliderValue(wheel_id, "SPEED", speed * direction)
-    -- reset values
-	speed = 0
-end
+def Update():
+    """ updates the speed on every frame """
+    global direction # direction variable is defined in global scope
 
-function onKeyDown(key)
-    -- inverts the direction of the spinning when I is pressed
-    if key == KeyCode.I then
-        direction = direction * -1
-		besiege:log(string.format("New direction: %d", direction))
-    end
-end
+    # read input
+    if Input.GetKey(KeyCode.U):
+        speed = 1 # set speed to 1 if U is pressed down
+    else:
+        speed = 0
 
-function onKeyHeld(key)
-    -- the wheel spins when U is held down
-    if key == KeyCode.U then
-        speed = 1
-    end
-end
+    if Input.GetKeyDown(KeyCode.I):
+        direction *= -1 # invert direction when I is pressed
+
+    wheel.SetSliderValue("SPEED", speed * direction)
 ```
 
-Script options can be accessed through the Lua Script Options window (default Ctrl+U).
+## Script scope
 
-![Lua Script Options](http://puu.sh/oS2L4/d577538b96.jpg)
+In the main script scope the mod automatically imports the following libraries:
+
+```python
+import clr # Common Language Runtime to call .NET members
+
+clr.AddReference("System")
+
+clr.AddReference("UnityEngine")
+from UnityEngine import Vector2, Vector3, Vector4, Mathf, Time, Input, KeyCode, Color"
+
+clr.AddReference("LenchScripterMod")
+from LenchScripter import Functions as Besiege
+
+from __future__ import division # for Python3 style division
+```
+
+You can import additional modules from Common Language Runtime or Python built-in or external modules yourself, but note that the above modules will not be loaded in the imported scopes. If you want to access them from other modules imported by the script, you will have to import them yourself.
+
+I recommend using built-in Python modules like `math` instead of CLR modules like `UnityEngine.Mathf` as you might have problem with method overloads.
