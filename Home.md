@@ -9,6 +9,7 @@ Includes an API for modders and enabling integration with other mods.
 [Here](https://github.com/lench4991/LenchScripterMod/wiki/Getting-started) is a guide with some examples, taking you from the basics to advanced controllers.
 
 ### Documentation:
+* [Installation](https://github.com/lench4991/LenchScripterMod/wiki/Installation)
 * [Running scripts](https://github.com/lench4991/BesiegeScripterMod/wiki/Running-scripts): get started - how to run scripts
 * [Block identifiers](https://github.com/lench4991/BesiegeScripterMod/wiki/Block-identifiers): how to select blocks
 * [Block handlers](https://github.com/lench4991/LenchScripterMod/wiki/Block-handlers): manipulating blocks
