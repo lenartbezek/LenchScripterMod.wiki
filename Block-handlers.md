@@ -22,7 +22,7 @@ This field contains the block type ID.
 Used to check if the block is present in a physical form. Returns false on destroyed or intangible blocks.
 
         bomb = Besiege.GetBlock("BOMB 1")
-        if not bomb.Exists then
+        if not bomb.Exists:
             Besiege.Log("Bomb has exploded.")
 
 * **_void_ Action(_string_ actionName)**  
@@ -124,7 +124,7 @@ Returns the mass of the block.
 Returns the center of mass, relative to the block's position as a vector.
 
         cannon_com = cannon.CenterOfMass
-        -- to transform it into world center of mass:
+        # to transform it into world center of mass:
         cannon_world_com = cannon_com + cannon.Position
 
 # Derived Block Handlers
