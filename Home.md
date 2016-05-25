@@ -1,6 +1,6 @@
 Welcome to the Lench Scripter Mod wiki!
 
-This mod enables you to control your Besiege machine with simple yet powerful Lua scripts.
+This mod enables you to control your Besiege machine with Python scripts.
 Changing sliders or toggles and triggering actions allows you to create controllers, stabilisators, autopilots or anything you can dream up to guide your machines.
 
 Includes an API for modders and enabling integration with other mods.
