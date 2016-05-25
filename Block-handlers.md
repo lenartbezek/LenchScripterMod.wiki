@@ -1,16 +1,16 @@
 Instead of specifying block's identifier on each function call, you can **use blocks like objects** and call their fields and methods. This approach allows for more block-specific functionality.
 
-```lua
-rocket = besiege:getBlock("ROCKET 1") -- get block reference
+```python
+rocket = Besiege.GetBlock("ROCKET 1") # get block reference
 
-rocket:Launch() -- call methods
-rocket:action("LAUNCH") -- standard actions
-rocket:setSliderValue("THRUST", 3) -- set properties
-has_fired = rocket:hasFired() -- additional block-specific functionality
+rocket:Launch() # call methods
+rocket.Sction("LAUNCH") # standard actions
+rocket.SetSliderValue("THRUST", 3) # set properties
+has_fired = rocket.HasFired() # additional block-specific functionality
 ```
 
 # Base Block Handler
-Every block will have the following fields and methods. These methods have the same signatures as the static functions from `besiege` wrapper documented on [Lua functions](https://github.com/lench4991/LenchScripterMod/wiki/Lua-functions) page, except for their first block identifier argument, which is now the block handler instance.
+Every block will have the following fields and methods.
 
 * **_string_ BlockName**  
 This field contains the block name. Can be modified and is used for debugging purposes.
@@ -18,114 +18,114 @@ This field contains the block name. Can be modified and is used for debugging pu
 * **_int_ BlockType**  
 This field contains the block type ID.
 
-* **_bool_ exists()**  
+* **_bool_ Exists**  
 Used to check if the block is present in a physical form. Returns false on destroyed or intangible blocks.
 
-        bomb = besiege:getBlock("BOMB 1")
-        if not bomb:exists() then
-            besiege:log("Bomb has exploded.")
+        bomb = Besiege.GetBlock("BOMB 1")
+        if not bomb.Exists then
+            Besiege.Log("Bomb has exploded.")
 
-* **_void_ action(_string_ actionName)**  
+* **_void_ Action(_string_ actionName)**  
 Makes a block do the specified action for the duration of the frame. If you call it on every frame, the block will do the action continuously. For full list of actions, see the [property identifirers page](https://github.com/lench4991/LenchScripterMod/wiki/Property-identifiers).
 
-        cannon:action("SHOOT")
+        cannon.Action("SHOOT")
 
 ## Property methods
 Following functions access blocks properties using additional property identifiers. You can get more information on property identifiers [here](https://github.com/lench4991/BesiegeScripterMod/wiki/Property-identifiers). If the property is not found, they throw a `PropertyNotFoundException`.
 
-* **_void_ setToggleMode(_string_ toggleName, _bool_ value)**  
+* **_void_ SetToggleMode(_string_ toggleName, _bool_ value)**  
 Used to toggle various block properties.
 
-        wheel:setToggleMode("AUTOMATIC", true)
+        wheel.SetToggleMode("AUTOMATIC", true)
 
-* **_void_ setSliderValue(_string_ sliderName, _float_ value)**  
+* **_void_ SetSliderValue(_string_ sliderName, _float_ value)**  
 Used to set slider value of various block properties.
 Can be set over the limits of maximum and minimum slider values.
 
-        flying_spiral:setSliderValue("FLYING SPEED", 3.4)
+        flying_spiral.SetSliderValue("FLYING SPEED", 3.4)
 
-* **_bool_ getToggleMode(_string_ toggleName)**  
+* **_bool_ GetToggleMode(_string_ toggleName)**  
 Used to get the toggle value of various block properties.
 
-        is_automatic = wheel:getToggleMode("AUTOMATIC")
+        is_automatic = wheel.GetToggleMode("AUTOMATIC")
 
-* **_float_ getSliderValue(_string_ sliderName)**  
+* **_float_ GetSliderValue(_string_ sliderName)**  
 Used to get the slider value of various block properties.
 
-        range = flamethrower:getSliderValue("RANGE")
+        range = flamethrower.GetSliderValue("RANGE")
 
-Functions `getSliderMin(...)` and `getSliderMax(...)` return the slider's editor minimum and maximum values, but since you can assign any value with setSliderValue function, they are pratcically useless.
+Functions `GetSliderMin(...)` and `GetSliderMax(...)` return the slider's editor minimum and maximum values.
 
 ## Key methods
 Functions used to manipulate block's key bindings do so with action identifiers. These are case insensitive and equal to the display name in the in-game key mapper window. For example, a wheel will have key bindings for `FORWARDS` and `REVERSE`.
 
-* **_void_ addKey(_string_ keyName, _int_ keyValue)**  
+* **_void_ AddKey(_string_ keyName, _int_ keyValue)**  
 Used to add key binding to the block's action, specified by key name.
 
-        wheel:addKey("FORWARDS", KeyCode.F)
+        wheel.AddKey("FORWARDS", KeyCode.F)
 
-* **_void_ replaceKey(_string_ keyName, _int_ keyValue)**  
+* **_void_ ReplaceKey(_string_ keyName, _int_ keyValue)**  
 Used to replace the first key binding of the blocks action, specified by key name.
 
-        wheel:replaceKey("FORWARDS", KeyCode.G)
+        wheel.ReplaceKey("FORWARDS", KeyCode.G)
 
-* **_int_ getKey(_string_ keyName)**  
+* **_int_ GetKey(_string_ keyName)**  
 Returns the first key binding integer value of the blocks action, specified by key name.
 
-        key = rocket:getKey("LAUNCH")
+        key = rocket.GetKey("LAUNCH")
         besiege:log("Launched by pressing a key with code:" .. key))
 
-* **_void_ clearKeys(string blockId, string keyName)**  
+* **_void_ ClearKeys(string blockId, string keyName)**  
 Clears all key bindings for the specified action.
 
-        rocket:clearKeys("LAUNCH")
+        rocket.ClearKeys("LAUNCH")
 
 ## Block's transformation methods
-* **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ getPosition()**  
+* **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ Position**  
 Return the coordinates of the block in a vector.
 
-        rocket_pos_vector3 = rocket:getPosition()   
+        rocket_pos_vector3 = rocket.Position  
         rocket_pos_x = rocket_pos_vector3.x
 
-* **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ getEulerAngles()**  
-Returns the Euler angles vector of the specified block, respective to the blocks forward, right, up vectors. Values are returned in ranges 0-360 or 0-2*PI.
+* **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ EulerAngles**  
+Returns the Euler angles vector of the block. Values are returned in ranges 0-360 or 0-2*PI.
 
-        rotation = my_block:getEulerAngles()
+        rotation = my_block.EulerAngles
 
-* **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ getForward()**  
+* **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ Forward**  
 Returns the forward direction vector of the block.
 
-* **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ getUp()**  
+* **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ Up**  
 Returns the up direction vector of the block.
 
-* **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ getRight()**  
+* **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ Right**  
 Returns the right direction vector of the block.
 
 ## Block's rigid body methods
 Following functions require the block to have physics properties and thus cannot be called on blocks like Camera or Pin block, or on blocks that have been destroyed. If a block does not have a rigid body, `NoRigidBodyException` is thrown.
 
-* **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ getVelocity()**  
+* **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ Velocity**  
 Returns the velocity vector of the block's rigid body in units per second.
 
-        wheel_velocity = wheel:getVelocity()  
+        wheel_velocity = wheel.Velocity 
         wheel_vertical_velocity = wheel_velocity.y
 
-* **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ getAngularVelocity()**  
+* **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ AngularVelocity**  
 Returns the angular velocity vector of the block's rigid body in units per second.
 
-        wheel_angular = wheel:getAngularVelocity()
+        wheel_angular = wheel.AngularVelocity
 
-* **_float_ getMass()**  
+* **_float_ Mass**  
 Returns the mass of the block.
 
-        ballast_mass = my_ballast:getMass()
+        ballast_mass = my_ballast.Mass
 
-* **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ getCenterOfMass()**  
+* **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ CenterOfMass**  
 Returns the center of mass, relative to the block's position as a vector.
 
-        cannon_com = cannon:getMass()
+        cannon_com = cannon.CenterOfMass
         -- to transform it into world center of mass:
-        cannon_world_com = cannon_com + besiege:getPosition("CANNON 1")
+        cannon_world_com = cannon_com + cannon.Position
 
 # Derived Block Handlers
 Following classes extend the base block handler's functionality with additional methods.
@@ -151,11 +151,8 @@ Explodes the joint.
 * **_void_ Ignite()**  
 Ignites the flamethrower.
 
-* **_void_ setRemainingTime(_float_ t)**  
-Sets the remaining burning time of the flamethrower in seconds.
-
-* **_float_ getRemainingTime()**  
-Returns the remaining burning time of the flamethrower in seconds.
+* **_float_ RemainingTime**  
+Remaining burning time of the flamethrower. Can be changed.
 
 ### Flying Spiral
 
@@ -178,7 +175,8 @@ Moves the piston to the position between fully compressed and extended positions
 ### Rocket
 
 * **_void_ Launch()**  
-* **_bool_ hasFired()**  
+* **_bool_ HasFired()**  
+* **_bool_ HasExploded()**  
 
 ### Spring
 (Spring, Rope and Winch)
@@ -186,9 +184,9 @@ Moves the piston to the position between fully compressed and extended positions
 * **_void_ SetInput(_float_ rate)**  
 Contracts the spring or rope at a given rate.
 Unwinds if the rate is negative.
-* **_void_ Contract()**  
-* **_void_ Wind()**  
-* **_void_ Unwind()**  
+* **_void_ Contract(_float_ rate)**  
+* **_void_ Wind(_float_ rate)**  
+* **_void_ Unwind(_float_ rate)**  
 
 ### Steering
 (Steering Hinge, Steering)
