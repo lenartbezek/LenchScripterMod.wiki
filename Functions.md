@@ -70,6 +70,9 @@ Returns the point where mouse cursor is pointing in a form of a vector.
 Returns the point where a ray, defined by origin and direction vectors is pointing in a form of a vector.
 
 * **_TrackedCollider_ GetRaycastCollider()**  
+Returns a TrackedCollider object, hit by the mouse pointer raycast.
+
+* **_TrackedCollider_ GetRaycastCollider(_Vector3_ origin, _Vector3_ direction)**  
 Returns a TrackedCollider object, containing information about the hit collider. Useful for tracking moving objects.
 
         tc = Besiege.GetRaycastCollider()
