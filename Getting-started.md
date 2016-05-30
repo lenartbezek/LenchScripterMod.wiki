@@ -28,9 +28,11 @@ If you looked around in [Block handlers page](https://github.com/lench4991/Lench
 ***
 
 First we need the block we want to manipulate. We get that by calling `Besiege.GetBlock(string blockId)` function with the block's ID. To get the blocks identifier, point at a block and press `LeftShift`. You will see the this.
+
 ![Block identifiers](http://puu.sh/oS2z6/97d746e484.jpg)
 
-These are actually two block identifiers for the same block. You can use either of those. The first one (name + number) is the sequential identifier. It's the most simple way to select your block, but you must be careful because it's number might change if you place more wheels.
+These are actually two block identifiers for the same block. You can use either of those. The first one (name + number) is the sequential identifier. It's the most simple way to select your block, but you must be careful because it's number 
+might change if you place more wheels.
 
 The second identifier is the block's GUID. This one will not change unless you delete the block. It can also be seen in the .bsg file. If you are modifying your machine a lot, you will probably want to use this one.
 
@@ -250,9 +252,12 @@ target_pitch = 0
 target_roll = 0
 
 def Update():
-    """ Functions in Python have their own local scope.
-        To make sure we are changing global variables instead of creating new local variables with the same name,
-        we use the global keyword. """
+    """
+    Functions in Python have their own local scope.
+    To make sure we are changing global variables instead of creating
+    new local variables with the same name,
+    we use the global keyword.
+    """
     global target_altitude
     global target_pitch
     global target_roll
