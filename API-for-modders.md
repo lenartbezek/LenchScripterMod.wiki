@@ -1,6 +1,83 @@
+If you want your mod activating blocks, but don't want to simulate key presses or write your own reflection code, you can use this API to do it through Lench Scripter Mod.
 
+Your mod can interact with Lench Scripter Mod in three ways:
+* **Full**  
+If Lench Scripter Mod is installed and loaded, you can reference it's assembly and use all of it's functionality. This way you can extend what the user can do through Python scripts, use Block handlers or implement your own.
+* **API-only**  
+If Lench Scripter Mod is installed without IronPython binaries and loaded by the mod loader, it runs in API-only mode. It will still initialize Block handlers on simulation and you can still use them normally. Python engine will be unavailable.
+This is how [Advanced Controls Mod](https://github.com/lench4991/AdvancedControlsMod) uses it.
+* **Library**  
+If Lench Scripter Mod is not installed and loaded, you can use it as a library, meaning you have to call methods like InitializeBlockHandlers and CallUpdate by yourself.
 
+# Example use cases
 
+* **Control blocks**  
+    Use Block handler objects to control blocks. These are the same objects that get passed to the Python script.
+    ```cs
+    Piston p = BlockHandlers.GetBlock(myBlockBehaviour) as Piston;
+    p.Extend();
+    p.SetPosition(0.5f);
+
+    Steering s = BlockHandlers.GetBlock(otherBlockBehav) as Steering;
+    s.SetAngle(23);
+    ```
+* **Implement your own Block handlers**  
+    Extend the functionality of the scripting mod by implementing your own Block handlers.
+    ```cs
+    // Extend Block class to create a custom Block handler.
+    class MyBlock : Block
+    {
+        MyBlock(BlockBehaviour bb) : base(bb)
+        {
+            // initialisation code
+        }
+
+        void DoStuff()
+        {
+            Debug.Log("my block did stuff");
+        }
+    }
+    
+    // Add it as a Block handler for a new Block type, or replace an existing one before simulation starts.
+    BlockHandlers.AddBlockHandler(123, typeof(MyBlock));
+    // Mod will now create MyBlock object for every block of type 123.
+
+    // Use it during simulation.
+    MyBlock b = BlockHandlers.GetBlock(someBlockBehav) as MyBlock;
+    b.DoStuff();
+    ```
+    See [Block handlers source code](https://github.com/lench4991/LenchScripterMod/tree/master/LenchScripterMod/Blocks) for more information on the base class.
+
+* **Access Mod's script scope**  
+    You can access the mod's Python environment to access the users' script scope.
+    ```cs
+    // Environment used by the scripting mod.
+    var python = PythonEnvironment.ScripterEnvironment;
+    
+    var value = python.GetVariable<float>("some_variable");
+
+    object eval_result;
+    bool success = python.Execute("1 + 2", out eval_result);
+    if (!success)
+    {
+        Debug.Log("Error:");
+        Debug.Log(PythonEnvironment.FormatException(python.LastException));
+    }
+    ```
+* **Create your own Python environment**  
+    You can create your own and separate environment for running your Python code.
+    ```cs
+    var python = PythonEnvironment();
+
+    python.SetVariable("x", 3);
+
+    // Instead of calling Execute, you can compile any Python code to a Func<object>.
+    // Use this if you're executing the same code many times.
+    var myfunc = python.Compile("1 + 2 + x");
+    var result = myfunc.Invoke();
+    ```
+
+# Documentation
 ## BlockHandlers
 
 Contains all Block handler related functionality. Use this to manipulate blocks or implement your own Block handlers.
