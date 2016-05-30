@@ -38,7 +38,8 @@ If Lench Scripter Mod is not installed and loaded, you can use it as a library, 
         }
     }
     
-    // Add it as a Block handler for a new Block type, or replace an existing one before simulation starts.
+    // Add it as a Block handler for a new Block type,
+    // or replace an existing one before simulation starts.
     BlockHandlers.AddBlockHandler(123, typeof(MyBlock));
     // Mod will now create MyBlock object for every block of type 123.
 
