@@ -14,9 +14,9 @@ The mod looks for scripts in the `/Besiege_Data/Scripts/` folder. By default, it
 
 ![Finding the script file](http://puu.sh/p4O7H/4e192ecbbe.jpg)
 
-If you see the green checkmark near the script file input field, it means that the mod has found it and will run it when you start the simulation.
+If you see the green checkmark near the script file input field, it means that the mod has found your script file and will run it when you start the simulation.
 
-This is how the mod finds the right script to run. Save your machine, create a .py file in Scripts folder with the same name and you're ready to go.
+This is how the mod finds the right script to run. Save your machine, create a .py file with a matching name in Scripts folder and you're ready to go.
 
 ### 1. Writing your first script
 
@@ -64,7 +64,7 @@ def Update():
     # handle key press
 ```
 
-This function will be on every frame of the simulation. Inside, we can check for key presses and update our slider values.
+This function will be called on every frame of the simulation. Inside, we can check for key presses and update our slider values.
 
 Let's create a variable called `v` for speed. Every time we press I, we will increase it, and every time we press K, we will decrease it. Then we update the slider value.
 
@@ -83,7 +83,7 @@ def Update():
 We checked if key I or K are pressed by calling functions from UnityEngine.Input class. You can read more about how to use it [here](http://docs.unity3d.com/ScriptReference/Input.html).
 
 There we go. We can now change the speed of the car while driving it!  
-Want to see how the speed changes? Press `Ctrl+I` to open the Watclist, type `v` into the field and press add.
+Want to see how the speed changes? Press `Ctrl+I` to open the Watchlist, type `v` into the field and press add.
 You can now see the variable value and even change it by clicking on it.
 
 ### 2. Something useful
