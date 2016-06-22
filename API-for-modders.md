@@ -52,17 +52,20 @@ If Lench Scripter Mod is not installed and loaded, you can use it as a library, 
 * **Access Mod's script scope**  
     You can access the mod's Python environment to access the users' script scope.
     ```cs
-    // Environment used by the scripting mod.
+    // Environment used by the scripting mod
     var python = PythonEnvironment.ScripterEnvironment;
-    
     var value = python.GetVariable<float>("some_variable");
-
-    object eval_result;
-    bool success = python.Execute("1 + 2", out eval_result);
-    if (!success)
+    
+    // Exception handling and Python-style exception formatting
+    try
+    {
+        object result = python.Execute("1 / 0");
+        Debug.Log(Convert.ToSingle(result));
+    }
+    catch (Exception e)
     {
         Debug.Log("Error:");
-        Debug.Log(PythonEnvironment.FormatException(python.LastException));
+        Debug.Log(PythonEnvironment.FormatException(e));
     }
     ```
 * **Create your own Python environment**  
@@ -92,7 +95,8 @@ Contains all Block handler related functionality. Use this to manipulate blocks 
 | GetBlock (_Guid_ guid)                                 | Returns Block handler for a block with given Guid.                                                                                                                                           |
 | GetBlock (_String_ id)                                 | Returns Block handler for a block with given sequential identifier.                                                                                                                          |
 | GetBlocks()                                            | Returns a List of all initialized Block handlers.                                                                                                                                            |
-| GetID (_GenericBlock_ block)                           | Returns sequential identifier of a block during building.                                                                                                                                    |
+| GetID (_GenericBlock_ block)                           | Returns sequential identifier of a block during building.                                                                                                                                    
+| GetID (_Guid_ guid)                                    | Returns sequential identifier of a block during building.                                                                                                                                    |
 | CallFixedUpdate()                                      | Calls FixedUpdate method of all initialised Block handlers. Is called automatically if the scripting mod is loaded, otherwise you need to call it yourself.                                  |
 | CallLateUpdate()                                       | Calls LateUpdate method of all initialised Block handlers. Is called automatically if the scripting mod is loaded, otherwise you need to call it yourself.                                   |
 | CallUpdate()                                           | Calls Update method of all initialised Block handlers. Is called automatically if the scripting mod is loaded, otherwise you need to call it yourself.                                       |
@@ -104,16 +108,14 @@ Represents a Python script scope with imported CLR modules. All scripting mod in
 | Members                                           | Description                                                                                                                                                                      |
 |---------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Enabled                                           | Is script enabled to be ran on simulation start.                                                                                                                                 |
-| Loaded                                            | Are Python assemblies loaded and engine ready to be initialised.                                                                                                                 |
-| LastException                                     | Last exception that occured during Python code execution.                                                                                                                        |
+| Loaded                                            | Are Python assemblies loaded and engine ready to be initialised.                                                                                                                 |                                                                                                                      |
 | ScripterEnvironment                               | Main PythonEnvironment instance used by the scripting mod.                                                                                                                       |
-| CallUpdate()                                      | CallsPython Update function. Returns true and does nothing if currently loaded script has no Update function. Returns false on error, saves exception and stops execution.       |
-| CallFixedUpdate()                                 | Calls Python FixedUpdate function. Returns true and does nothing if currently loaded script has no Update function. Returns false on error, saves exception and stops execution. |
-| Compile(_String_ code)                            | Compiles code into a function, that is run in current scope.                                                                                                                     |
-| Execute(_String_ expression)                      | Executes Python expression. Returns true if successful.                                                                                                                          |
-| Execute(_String_ expression, _out object_ result) | Executes Python expression and saves result in out parameter. Returs true if successful.                                                                                         |
-| LoadCode(_String_ code)                           | Compiles and executes code from string. Checks for Update and FixedUpdate functions. Returns true if successful.                                                                 |
-| LoadScript(_String_ path)                         | Compiles and executes code from file. Checks for Update and FixedUpdate functions. Returns true if successful.                                                                   |
+| CallUpdate()                                      | CallsPython Update function.       |
+| CallFixedUpdate()                                 | Calls Python FixedUpdate function. |
+| Compile(_String_ code)                            | Compiles code into a function that is run in current scope.                                                                                                                     |
+| Execute(_String_ expression)                      | Executes Python expression.                                                                                                                                                                                                             |
+| LoadCode(_String_ code)                           | Compiles and executes code from string. Checks for Update and FixedUpdate functions.                                                                |
+| LoadScript(_String_ path)                         | Compiles and executes code from file. Checks for Update and FixedUpdate functions.                                                                  |
 | ContainsVariable(_String_ name)                   | Returns true if the current scope contains variable with given name.                                                                                                             |
 | GetVariable(_String_ name)                        | Returns value of the variable with given name in the current scope.                                                                                                              |
 | GetVariable\<T\>(_String_ name)                     | Returns value of the variable with given name in the current scope as type T.                                                                                                    |
