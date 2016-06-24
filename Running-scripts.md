@@ -75,8 +75,6 @@ from UnityEngine import Vector2, Vector3, Vector4, Mathf, Time, Input, KeyCode, 
 
 clr.AddReference("LenchScripterMod")
 from LenchScripter import Functions as Besiege
-
-from __future__ import division # for Python3 style division
 ```
 
 You can import additional modules from Common Language Runtime or Python built-in or external modules yourself, but note that the above modules will not be loaded in the imported scopes. If you want to access them from other modules imported by the script, you will have to import them yourself.
