@@ -1,4 +1,4 @@
-To interact with the game, use methods in a static lass named `Besiege`.
+To interact with the game, use methods in a module named `Besiege`.
 
 ## Miscellaneous functions<a name="miscellaneous"></a>
 
