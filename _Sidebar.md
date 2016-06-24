@@ -1,21 +1,21 @@
-* [**Tutorials**](https://github.com/lench4991/LenchScripterMod/wiki/Getting-started):  
-guides to scripting from basic to advanced
-* [**Installation**](https://github.com/lench4991/LenchScripterMod/wiki/Installation):  
-required file structure
-* [**Running scripts**](https://github.com/lench4991/BesiegeScripterMod/wiki/Running-scripts):  
-get started - how to run scripts
-* [**Block identifiers**](https://github.com/lench4991/BesiegeScripterMod/wiki/Block-identifiers):  
-how to select blocks
-* [**Block handlers**](https://github.com/lench4991/LenchScripterMod/wiki/Block-handlers):  
-manipulating blocks
-* [**Functions**](https://github.com/lench4991/BesiegeScripterMod/wiki/Functions):  
-all functions available in Besiege object
-* [**Property identifiers**](https://github.com/lench4991/BesiegeScripterMod/wiki/Property-identifiers):  
-how to select block properties
-* [**Watchlist**](https://github.com/lench4991/BesiegeScripterMod/wiki/Watchlist):  
-how to debug your script
-* [**API**](https://github.com/lench4991/LenchScripterMod/wiki/API-for-modders):  
-how to integrate with your mod
+* [**Tutorials**](https://github.com/lench4991/LenchScripterMod/wiki/Getting-started)  
+Guides to scripting from basic to advanced.
+* [**Installation**](https://github.com/lench4991/LenchScripterMod/wiki/Installation)  
+Required file structure.
+* [**Running scripts**](https://github.com/lench4991/BesiegeScripterMod/wiki/Running-scripts)  
+Get started; how to run scripts and how to import / export them.
+* [**Block identifiers**](https://github.com/lench4991/BesiegeScripterMod/wiki/Block-identifiers)  
+How to select blocks.
+* [**Block handlers**](https://github.com/lench4991/LenchScripterMod/wiki/Block-handlers)  
+Manipulating blocks.
+* [**Functions**](https://github.com/lench4991/BesiegeScripterMod/wiki/Functions)  
+All available functions.
+* [**Property identifiers**](https://github.com/lench4991/BesiegeScripterMod/wiki/Property-identifiers)  
+How to select block properties.
+* [**Watchlist**](https://github.com/lench4991/BesiegeScripterMod/wiki/Watchlist)  
+How to debug your script.
+* [**API**](https://github.com/lench4991/LenchScripterMod/wiki/API-for-modders)  
+How to integrate with your mod.
 
 ***
 
