@@ -6,5 +6,6 @@ Fueled by coffee
 ***
 
 
-Latest release: **v2.0.3**  
-* [**Download here**](https://github.com/lench4991/LenchScripterMod/releases)
+Latest release:
+
+ [![GitHub release](https://img.shields.io/badge/download-v2.0.3-green.svg)](https://github.com/lench4991/LenchScripterMod/releases/latest)
