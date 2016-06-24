@@ -5,16 +5,22 @@ To interact with the game, use methods in a module named `Besiege`.
 * **_void_ Log(_string_ msg)**  
 Used to print into console.
 
-        Besiege.Log("Hello World")
+    ```python
+    Besiege.Log("Hello World")
+    ```
 
     You can also use the `print` keyword.
 
-        print "Hello World"
+    ```python
+    print "Hello World"
+    ```
 
 * **_float_ GetTime()**  
 Returns time from the start of the simulation. Consistent with the in-game timescale slider.
 
-        t = Besiege.GetTime()
+    ```python
+    t = Besiege.GetTime()
+    ```
 
 * **_void_ UseRadians()**  
 Toggles all functions to return and take angles as Radians.
@@ -25,10 +31,12 @@ Toggles all functions to return and take angles as Degrees, as they do by defaul
 
 ## Blocks
 * **_bool_ Exists(_string_ blockId)**  
-Used to check if the block exists is present in a physical form. Returns false nonexisting, destroyed or intangible blocks.
+Used to check if the block exists is present in a physical form. Returns `False` for nonexisting, destroyed or intangible blocks.
 
-        if not Besiege.Exists("BOMB 1"):
-            print "Bomb has exploded."
+    ```python
+    if not Besiege.Exists("BOMB 1"):
+        print "Bomb has exploded."
+    ```
 
 * **_Block_ GetBlock(_string_ blockId)**  
 Returns the block handler for the block. With it, you can manipulate Besiege blocks.
@@ -41,13 +49,17 @@ Instead of logging your debugging information to console, you can use the [Watch
 * **_void_ Watch(_string_ name)**  
 Adds a global variable to the watchlist.
 
-        x = 3
-        Besiege.Watch("x")
+    ```python
+    x = 3
+    Besiege.Watch("x")
+    ```
 
 * **_void_ Watch(_string_ name, _object_ value)**  
 Reports the value to the watchlist under the specified display name.
 
-        Besiege.Watch("Rocket velocity:", rocket.Velocity)
+    ```python
+    Besiege.Watch("Rocket velocity:", rocket.Velocity)
+    ```
 
 * **_void_ ClearWatchlist()**  
 Clears all entries from watchlist.
@@ -75,7 +87,9 @@ Returns a TrackedCollider object, hit by the mouse pointer raycast.
 * **_TrackedCollider_ GetRaycastCollider(_Vector3_ origin, _Vector3_ direction)**  
 Returns a TrackedCollider object, containing information about the hit collider. Useful for tracking moving objects.
 
-        tc = Besiege.GetRaycastCollider()
+    ```python
+    tc = Besiege.GetRaycastCollider()
+    ```
 
     * **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ TrackedCollider.Position**  
     Returns tracked collider's position. If it no longer exists, it returns it's last known position.
@@ -111,8 +125,10 @@ With the following functions, you can easily put a mark (small coloured sphere o
 * **_Mark_ CreateMark(_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ pos)**  
 Initializes and returns a Mark game object at the given position.
 
-        mousepointer_location = Besiege.GetRaycastHit()
-        mark = CreateMark(mousepointer_location)
+    ```python
+    mousepointer_location = Besiege.GetRaycastHit()
+    mark = CreateMark(mousepointer_location)
+    ```
 
 * **_void_ ClearMarks()**  
 Clears all initialized marks.
