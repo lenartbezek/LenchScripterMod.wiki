@@ -63,7 +63,7 @@ def Update():
 
 ## Script scope
 
-In the main script scope the mod automatically imports the following libraries:
+In the main script scope the mod automatically imports the following modules:
 
 ```python
 import clr # Common Language Runtime to call .NET members
