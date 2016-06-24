@@ -2,7 +2,10 @@ Property identifier is a case insensitive string, identical to the display name 
 
 It is used as an argument to slider, toggle and key functions.
 
-`besiege:setSliderValue("STEERING HINGE 2", "ROTATION SPEED", 0.5)`
+```python
+steering_hinge = Besiege.GetBlock("STEERING HINGE 1")
+steering_hinge.SetSliderValue("ROTATION SPEED", 0.5)
+```
 
 Incomplete table of blocks and their properties:
 
