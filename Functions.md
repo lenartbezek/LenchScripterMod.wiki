@@ -94,7 +94,7 @@ Returns a TrackedCollider object, containing information about the hit collider.
     * **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ TrackedCollider.Position**  
     Returns tracked collider's position. If it no longer exists, it returns it's last known position.
 
-    * **_bool_ TrackedCollider.IsBlock**
+    * **_bool_ TrackedCollider.IsBlock**  
     Does the collider represent a block. If so, you can retrieve it's reference with `Block` property.
 
     * **_Block_ TrackedCollider.Block**  
