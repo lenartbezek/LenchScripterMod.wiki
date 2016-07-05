@@ -18,4 +18,4 @@ Examples:
 
 **To view blocks identifiers, press `LeftShift` while pointing at them.**
 
-![image](https://camo.githubusercontent.com/b34215507ba46b99b36e0f485dd09442e44a21a4/687474703a2f2f7075752e73682f6f53327a362f393764373436653438342e6a7067)
+![Block identifiers](http://i.imgur.com/HjrLMaK.jpg)
