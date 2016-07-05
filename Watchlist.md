@@ -8,10 +8,10 @@ Besiege.Watch("Display name:", variable)
 
 Global variables can be edited. If you wish to report a global variable through script and be able to edit it, you must report it with it's name as display name
 ```python
-global_variable = 123
-Besiege.Watch("global_variable")
+example_var = Vector(1, 2, 3)
+Besiege.Watch("example_var")
 # or
-Besiege.Watch("global_variable", global_variable)
+Besiege.Watch("example_var", example_var)
 ```
 
 ![Watchlist](http://i.imgur.com/fNUljX5.jpg)
