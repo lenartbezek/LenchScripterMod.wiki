@@ -12,11 +12,13 @@ Examples:
 
 The mod looks for scripts in the `/Besiege_Data/Scripts/` folder. By default, it will look for a script with the same name as the machine, but you can change that by opening Script options window (Ctrl+U).
 
-![Finding the script file](http://puu.sh/p4O7H/4e192ecbbe.jpg)
+![Finding the script file](http://i.imgur.com/YxUyb8g.jpg)
 
 If you see the green checkmark near the script file input field, it means that the mod has found your script file and will run it when you start the simulation.
 
 This is how the mod finds the right script to run. Save your machine, create a .py file with a matching name in Scripts folder and you're ready to go.
+
+Alternatively, you can embed the script inside the machine file for sharing on workshop.
 
 ### 1. Writing your first script
 
@@ -29,7 +31,7 @@ If you looked around in [Block handlers page](https://github.com/lench4991/Lench
 
 First we need the block we want to manipulate. We get that by calling `Besiege.GetBlock(string blockId)` function with the block's ID. To get the blocks identifier, point at a block and press `LeftShift`. You will see the this.
 
-![Block identifiers](http://puu.sh/oS2z6/97d746e484.jpg)
+![Block identifiers](http://i.imgur.com/HjrLMaK.jpg)
 
 These are actually two block identifiers for the same block. You can use either of those. The first one (name + number) is the sequential identifier. It's the most simple way to select your block, but you must be careful because it's number 
 might change if you place more wheels.
@@ -46,7 +48,8 @@ right_wheel = Besiege.GetBlock("7b700250-b1fd-4aae-834e-c1db9f8b5d8e")
 ***
 
 The first parameter to SetSliderValue function specifies the slider we want to change. Some blocks have multiple sliders, so this is necessary. To select a slider, just look at it's name in the block's mapper window:
-![Block mapper](http://puu.sh/o9PQm/c42e573880.jpg)
+
+![Block mapper](http://i.imgur.com/tuxlKOV.jpg)
 
 Now we can set the wheels to super fast, even beyond what you're allowed to in-game.
 ```python
