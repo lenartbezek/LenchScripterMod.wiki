@@ -6,7 +6,7 @@ Scripts are run by IronPython 2.7.5 engine, which is an implementation of [Pytho
 
 The mod can run scripts embedded in machine save file or external scripts in .py files. You can choose between script sources through Script Options window (Ctrl+U).
 
-![script options](http://puu.sh/p4O7H/4e192ecbbe.jpg)
+![sScript options](http://i.imgur.com/YxUyb8g.jpg)
 
 * **Script file**  
 Use this input field to select which script file you want to run. You can enter absolute or relative path. Extension can be omitted. The checkmark shows you if the script file has been found.
@@ -22,7 +22,7 @@ Use this to save embedded code to a script file for editing. Checkmark shows you
 
 The scripts starts executing at the start of simulation and ends at the end of it. If you do not want scripts executing, turn off the toggle in the settings menu.
 
-![settings](http://puu.sh/p4Od2/f50933f107.jpg)
+![Settings](http://i.imgur.com/MgLtqc2.jpg)
 
 ## Script structure
 
