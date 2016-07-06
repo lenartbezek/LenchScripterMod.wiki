@@ -149,20 +149,16 @@ right_wheel.SetSliderValue(angle)
 
 ### 3. Controlling anything
 
-Now let's try do the same thing, but with a spinning block. This way we'll show how to control any part of the machine, be it angle of the spinning block, speed of the propeller, thrust of a rocket or anything else.
+Now let's try do the same thing, but with a spinning block. This way we'll show how to control your machine indirectly. This approach can be used to control almost anything.
 
 Here's our machine:  
-![Steering machine](http://puu.sh/o9VLs/27c575f36e.jpg)
+![Steering machine](http://i.imgur.com/VtIdw0Q.jpg)
 
 ***
 
-This time we will be controlling the slider values indirectly. We need to set just the right speed for the spinning block to turn to the desired angle.
+To control the steering angle through a spinning block, we need to set just the right speed for the spinning block to turn to the desired angle.
 
 But to know what speed to apply to the block, we need to know where we are steering first in order to adjust. Our steering angle is the difference between where the car is pointing and where the wheels are pointing.
-
-![Steering angle](http://puu.sh/o9W7H/9be777f6c6.jpg)
-
-***
 
 We need car heading and steering block heading angles. Good way to get them is by using EulerAngles block property.
 This property will return a vector of three angles, one for each axis (x, y, z) in range from 0 to 360.
@@ -176,7 +172,7 @@ def Update():
     spinning_angles = spinning_block.EulerAngles
 ```
 
-![Euler angles](http://puu.sh/o9Xgh/7ec56c2b9d.jpg)
+![Euler angles](http://i.imgur.com/trOQO9y.png)
 
 By toying around with the car a bit, we can see that the values we want are in the vector's `y` component. Now we need to calculate the angle between them. This is tricky, because we need to get the shortest angle and we can't just substract the smaller from the bigger one. For example, the shortest angle between 330° and 30° is 60° and not 300°.
 
@@ -187,9 +183,9 @@ spinning_heading = spinning_block.EulerAngles.y
 steering_angle = Mathf.DeltaAngle(car_heading, spinning_heading)
 ```
 
-![Positive and negative steering angle](http://puu.sh/o9YrY/5258476946.jpg)
+![Negative angle](http://i.imgur.com/KnS0YmA.png)
 
-Mathf.DeltaAngle calculates the shortest angle from car_heading to spinning_heading. That's why if car_heading is bigger, we get negative value, which means **negative steering angle is left and positive is right**, as you can see on the picture.
+Mathf.DeltaAngle calculates the shortest angle from `car_heading` to `spinning_heading`. That's why if car_heading is bigger, we get negative value, which means **negative steering angle is left and positive is right**, as you can see on the picture.
 
 
 ***
@@ -229,7 +225,7 @@ This way we convert the steering error into spinning block speed. If the angles 
 Now we only need to set the slider value:
 
 ```python
-spinning.SetSliderValue("SPEED", speed)
+spinning_block.SetSliderValue("SPEED", speed)
 ```
 
 **[The result is satisfying.](https://gfycat.com/SneakyBrownGnat)**
@@ -239,7 +235,7 @@ spinning.SetSliderValue("SPEED", speed)
 You should be able to do some real scripting by now. And that's what we're going to do.
 
 Here's our next objective:  
-![Drone](http://puu.sh/oaGjR/fc71611475.jpg)
+![Drone](http://i.imgur.com/Ay6wrin.jpg)
 
 Create a drone with four spinning blocks for propellers. Invert two of those to balance it. We will be writing an autopilot stabilisation script for the drone. It's quite stable on it's own, so it won't be that hard to tune it, but it will teach you the concepts behind it. We will also include a reactionary wheel in the center to turn the drone left and right.
 
@@ -283,7 +279,7 @@ As you see, we will be using `I` and `K` to move the target altitude. When the k
 
 Arrow keys will be controlling pitch and roll. Each will bank the drone for 10 degrees in it's direction.
 
-![Drone angles](http://puu.sh/oaNGc/6c43ce0183.jpg)
+![Drone angles](http://i.imgur.com/29vbr7H.png)
 
 ***
 
@@ -370,7 +366,7 @@ rear_right_speed = HOVER_SPEED + HOVER_SPEED * (altitude_adjustment + pitch_adju
 
 With all controllers in place, it is time to tune them.
 
-![PID tuning](http://puu.sh/oaHeq/9deb411286.jpg)
+![PID tuning](https://upload.wikimedia.org/wikipedia/commons/c/c0/Change_with_Ki.png)
 
 We watch how far the drone overshoots the target. We want the drone to reach the target as fast as possible, but minimise the overshoot and the wobble that comes after it. Overshooting with altitude could prove extremely problematic, especially when trying to land the drone, as it could slam it into the ground. Overshooting with pitch or roll is more acceptable as we want to keep good responsiveness of the controls.
 
