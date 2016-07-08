@@ -247,8 +247,6 @@ Similarly to the previous example, we will be matching drones parameters to our 
 
 ```python
 target_altitude = 0
-target_pitch = 0
-target_roll = 0
 
 def Update():
     """
@@ -258,17 +256,19 @@ def Update():
     we use the global keyword.
     """
     global target_altitude
-    global target_pitch
-    global target_roll
-
+    
+    target_pitch = 0
     if Input.GetKey(KeyCode.UpArrow):
         target_pitch = 10
     if Input.GetKey(KeyCode.DownArrow):
         target_pitch = -10
+
+    target_roll = 0
     if Input.GetKey(KeyCode.LeftArrow):
         target_roll = 10
     if Input.GetKey(KeyCode.RightArrow):
         target_roll = -10
+
     if Input.GetKey(KeyCode.I):
         target_altitude = target_altitude + 5 * Time.deltaTime
     if Input.GetKey(KeyCode.K):
