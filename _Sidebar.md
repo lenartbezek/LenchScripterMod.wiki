@@ -25,6 +25,9 @@ How to debug your script.
 [**API**](https://github.com/lench4991/LenchScripterMod/wiki/API-for-modders)  
 How to integrate with your mod.
 
+[**Console commands**](https://github.com/lench4991/LenchScripterMod/wiki/Console-commands)  
+Mod configuration and Python console commands.
+
 ***
 
 Fueled by coffee
