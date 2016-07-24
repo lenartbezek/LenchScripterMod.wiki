@@ -7,7 +7,7 @@ steering_hinge = Besiege.GetBlock("STEERING HINGE 1")
 steering_hinge.SetSliderValue("ROTATION SPEED", 0.5)
 ```
 
-Incomplete table of blocks and their properties:
+Complete table of blocks and their properties:
 
 | Block               | Toggle                                         | Slider                                          | Action               |
 |---------------------|------------------------------------------------|-------------------------------------------------|----------------------|
