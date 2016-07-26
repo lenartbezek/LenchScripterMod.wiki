@@ -237,7 +237,7 @@ Returns the angle of the joint.
 
 * **_void_ Shoot()**  
 
-### [Automatron (by spaar)](http://forum.spiderlinggames.co.uk/forum/main-forum/besiege-early-access/modding/41665)
+### [Automatron (by spaar)](http://forum.spiderlinggames.co.uk/index.php?threads/automatron-1-1-2-besiege-v0-3-spaar-s-mod-loader-tgyd-s-block-loader-id-410.3004/)
 
 * **_void_ Activate()**  
 Triggers Automatron's actions.
