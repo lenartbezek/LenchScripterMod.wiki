@@ -241,3 +241,20 @@ Returns the angle of the joint.
 
 * **_void_ Activate()**  
 Triggers Automatron's actions.
+
+### [Vector Thruster (by Pixali)](http://forum.spiderlinggames.co.uk/index.php?threads/vector-thrusters-v1-1-8-v0-3-id-790.3356/)
+
+* **_bool_ IsOn**  
+Is the thruster activated.
+
+* **_bool_ CodeControlled**  
+Is thruster to be controlled exclusively by code. When set to `True`, it will ignore key presses.
+
+* **_float_ HorizontalBias**  
+Horizontal bias of the thruster in range from -1 (left) to +1 (right). Zero for center.
+
+* **_float_ VerticalBias**  
+Vertical bias of the thruster in range from -1 (down) to +1 (up). Zero for center.
+
+* **_float_ Power**  
+Determines the width of the nozzle. Less for more power. In range from -1.25 to 1.25.
