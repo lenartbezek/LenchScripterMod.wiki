@@ -38,4 +38,4 @@ Fueled by coffee
 
 Latest release
 
- [![GitHub release](https://img.shields.io/badge/download-v2.0.4-green.svg)](https://github.com/lench4991/LenchScripterMod/releases/latest)
+ [![GitHub release](https://img.shields.io/badge/download-v2.0.5-green.svg)](https://github.com/lench4991/LenchScripterMod/releases/latest)
