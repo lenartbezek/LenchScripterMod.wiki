@@ -24,11 +24,11 @@ Used to check if the block is present in a physical form. Returns false on destr
     ```python
     bomb = Besiege.GetBlock("BOMB 1")
     if not bomb.Exists:
-        Besiege.Log("Bomb has exploded.")
+        print "Bomb has exploded."
     ```
 
 * **_void_ Action(_string_ actionName)**  
-Makes a block do the specified action for the duration of the frame. If you call it on every frame, the block will do the action continuously. For full list of actions, see the [property identifirers page](https://github.com/lench4991/LenchScripterMod/wiki/Property-identifiers).
+Makes a block do the specified action for the duration of the frame. If you call it on every frame, the block will do the action continuously. For full list of actions, see the [property identifiers page](https://github.com/lench4991/LenchScripterMod/wiki/Property-identifiers).
 
     ```python
     cannon.Action("SHOOT")
