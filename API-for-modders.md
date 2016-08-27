@@ -2,9 +2,9 @@ If you want your mod activating blocks, but don't want to simulate key presses o
 
 Your mod can interact with Lench Scripter Mod in three ways:
 * **Full**  
-If Lench Scripter Mod is installed and loaded, you can reference it's assembly and use all of it's functionality. This way you can extend what the user can do through Python scripts, use Block handlers or implement your own.
+If Lench Scripter Mod is installed and loaded, you can reference it's assembly and use all of it's functionality. This way you can extend what the user can do through Python scripts, use block handlers or implement your own.
 * **API-only**  
-If Lench Scripter Mod is installed without IronPython binaries and loaded by the mod loader, it runs in API-only mode. It will still initialize Block handlers on simulation and you can still use them normally. Python engine will be unavailable.
+If Lench Scripter Mod is installed without IronPython binaries and loaded by the mod loader, it runs in API-only mode. It will still initialize block handlers on simulation and you can still use them normally. Python engine will be unavailable.
 This is how [Advanced Controls Mod](https://github.com/lench4991/AdvancedControlsMod) uses it.
 * **Library**  
 If Lench Scripter Mod is not installed and loaded, you can use it as a library, meaning you have to call methods like InitializeBlockHandlers and CallUpdate by yourself.
@@ -21,11 +21,11 @@ If Lench Scripter Mod is not installed and loaded, you can use it as a library, 
     Steering s = BlockHandlers.GetBlock(otherBlockBehav) as Steering;
     s.SetAngle(23);
     ```
-* **Implement your own Block handlers**  
-    Extend the functionality of the scripting mod by implementing your own Block handlers.
+* **Implement your own block handlers**  
+    Extend the functionality of the scripting mod by implementing your own block handlers.
     ```cs
-    // Extend Block class to create a custom Block handler.
-    class MyBlock : Block
+    // Extend BlockHandler class to create a custom block handler.
+    class MyBlock : BlockHandler
     {
         MyBlock(BlockBehaviour bb) : base(bb)
         {
@@ -38,7 +38,7 @@ If Lench Scripter Mod is not installed and loaded, you can use it as a library, 
         }
     }
     
-    // Add it as a Block handler for a new Block type,
+    // Add it as a block handler for a new BlockHandler type,
     // or replace an existing one before simulation starts.
     BlockHandlers.AddBlockHandler(123, typeof(MyBlock));
     // Mod will now create MyBlock object for every block of type 123.
@@ -47,7 +47,7 @@ If Lench Scripter Mod is not installed and loaded, you can use it as a library, 
     MyBlock b = BlockHandlers.GetBlock(someBlockBehav) as MyBlock;
     b.DoStuff();
     ```
-    See [Block handlers source code](https://github.com/lench4991/LenchScripterMod/tree/master/LenchScripterMod/Blocks) for more information on the base class.
+    See [block handlers source code](https://github.com/lench4991/LenchScripterMod/tree/master/LenchScripterMod/Blocks) for more information on the base class.
 
 * **Access Mod's script scope**  
     You can access the mod's Python environment to access the users' script scope.
@@ -84,22 +84,19 @@ If Lench Scripter Mod is not installed and loaded, you can use it as a library, 
 # Documentation
 ## BlockHandlers
 
-Contains all Block handler related functionality. Use this to manipulate blocks or implement your own Block handlers.
+Contains all BlockHandler related functionality. Use this to manipulate blocks or implement your own block handlers.
 
 | Members                                                | Description                                                                                                                                                                                  |
 |--------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | AddBlockHandler (_int_ BlockType, _Type_ BlockHandler) | Add custom BlockHandler to be initialized for blocks of BlockType. Must derive from Block base class. Custom Block handlers need to be set before they are initialized.                      |
-| InitializeBlockHandlers()                              | Initializes Block handler objects for every block in the machine. Is called automatically at the start of the simulation if scripting mod is loaded, otherwise you need to call it yourself. |
+| InitializeBlockHandlers()                              | Initializes BlockHandler objects for every block in the machine. Is called automatically at the start of the simulation if scripting mod is loaded, otherwise you need to call it yourself. |
 | DestroyBlockHandlers()                                 | Clears the dictionary with references to the Block handlers. Is called automatically at the end of the simulation if scripting mod is loaded, otherwise you need to call it yourself.        |
-| GetBlock (_BlockBehaviour_ bb)                         | Returns Block handler for a given BlockBehaviour object.                                                                                                                                     |
-| GetBlock (_Guid_ guid)                                 | Returns Block handler for a block with given Guid.                                                                                                                                           |
-| GetBlock (_String_ id)                                 | Returns Block handler for a block with given sequential identifier.                                                                                                                          |
+| GetBlock (_BlockBehaviour_ bb)                         | Returns BlockHandler for a given BlockBehaviour object.                                                                                                                                     |
+| GetBlock (_Guid_ guid)                                 | Returns BlockHandler for a block with given Guid.                                                                                                                                           |
+| GetBlock (_String_ id)                                 | Returns BlockHandler for a block with given sequential identifier.                                                                                                                          |
 | GetBlocks()                                            | Returns a List of all initialized Block handlers.                                                                                                                                            |
 | GetID (_GenericBlock_ block)                           | Returns sequential identifier of a block during building.                                                                                                                                    
-| GetID (_Guid_ guid)                                    | Returns sequential identifier of a block during building.                                                                                                                                    |
-| CallFixedUpdate()                                      | Calls FixedUpdate method of all initialised Block handlers. Is called automatically if the scripting mod is loaded, otherwise you need to call it yourself.                                  |
-| CallLateUpdate()                                       | Calls LateUpdate method of all initialised Block handlers. Is called automatically if the scripting mod is loaded, otherwise you need to call it yourself.                                   |
-| CallUpdate()                                           | Calls Update method of all initialised Block handlers. Is called automatically if the scripting mod is loaded, otherwise you need to call it yourself.                                       |
+| GetID (_Guid_ guid)                                    | Returns sequential identifier of a block during building.                                                                                                                                    
 
 ## PythonEnvironment
 
