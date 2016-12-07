@@ -32,4 +32,4 @@ Mod configuration and Python console commands.
 
 Fueled by coffee
 
-[![ko-fi button](http://puu.sh/pEkaH/ca43ef8931.png)](http://ko-fi.com/A84147C)
+[![ko-fi button](https://az743702.vo.msecnd.net/cdn/kofi1.png?v=f)](http://ko-fi.com/A84147C)
