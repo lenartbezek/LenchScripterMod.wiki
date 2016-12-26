@@ -10,11 +10,7 @@ Mods
 └───Resources
     └───LenchScripter
         └───lib
-                IronPython.dll
-                IronPython.Modules.dll
-                Microsoft.Dynamic.dll
-                Microsoft.Scripting.Core.dll
-                Microsoft.Scripting.dll
+            └───<auto downloaded>
 ```
 
 ### API-only installation
