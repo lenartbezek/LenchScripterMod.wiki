@@ -20,14 +20,14 @@ This is how the mod finds the right script to run. Save your machine, create a .
 
 Alternatively, you can embed the script inside the machine file for sharing on workshop.
 
+***
+
 ### 1. Writing your first script
 
 Let's make something simple. We want a vehicle that can run at different speeds. We will do this by changing it's wheel's speed sliders at a key press.
 
 If you looked around in [Block handlers page](https://github.com/lench4991/LenchScripterMod/wiki/Block-handlers), you might have noticed the function called  
  `SetSliderValue(string sliderName, float value)`. This is what we will be calling.
-
-***
 
 First we need the block we want to manipulate. We get that by calling `Besiege.GetBlock(string blockId)` function with the block's ID. To get the blocks identifier, point at a block and press `LeftShift`. You will see the this.
 
@@ -45,8 +45,6 @@ left_wheel = Besiege.GetBlock("9d771b0d-d61c-4f35-a4bb-8f5f8daad308")
 right_wheel = Besiege.GetBlock("7b700250-b1fd-4aae-834e-c1db9f8b5d8e")
 ```
 
-***
-
 The first parameter to SetSliderValue function specifies the slider we want to change. Some blocks have multiple sliders, so this is necessary. To select a slider, just look at it's name in the block's mapper window:
 
 ![Block mapper](http://i.imgur.com/tuxlKOV.jpg)
@@ -56,8 +54,6 @@ Now we can set the wheels to super fast, even beyond what you're allowed to in-g
 left_wheel.SetSliderValue("SPEED", 4)
 right_wheel.SetSliderValue("SPEED", 4)
 ```
-
-***
 
 Try running the script. It's not what we want yet. We want the speed to change at the press of a key.
 
@@ -88,6 +84,8 @@ We checked if key I or K are pressed by calling functions from UnityEngine.Input
 There we go. We can now change the speed of the car while driving it!  
 Want to see how the speed changes? Press `Ctrl+I` to open the Watchlist, type `v` into the field and press add.
 You can now see the variable value and even change it by clicking on it.
+
+***
 
 ### 2. Something useful
 
@@ -124,7 +122,7 @@ def Update():
     right_wheel.SetSliderValue("SPEED", v)
 ```
 
-We now have the if sentences that will run when the arrow keys are pressed. Now we just need to create a variable that will hold our angle.
+We now have the conditional sentences sentences that check if the arrow keys are pressed. Now we just need to create a variable that will hold our angle.
 
 A really elegant way to do this is initializing it at the start of the Update function, then increase it or decrease it in the if sentence blocks.
 
@@ -153,8 +151,6 @@ Now let's try do the same thing, but with a spinning block. This way we'll show 
 
 Here's our machine:  
 ![Steering machine](http://i.imgur.com/VtIdw0Q.jpg)
-
-***
 
 To control the steering angle through a spinning block, we need to set just the right speed for the spinning block to turn to the desired angle.
 
@@ -229,6 +225,8 @@ spinning_block.SetSliderValue("SPEED", speed)
 ```
 
 **[The result is satisfying.](https://gfycat.com/SneakyBrownGnat)**
+
+***
 
 ### 4. First flight
 
