@@ -166,12 +166,20 @@ Following classes extend the base block handler's functionality with additional 
 (Cannon, Shrapnel Cannon)
 
 * **_void_ Shoot()**  
+Shoots the cannon.
 
 ### Cog
 (Wheel, Large wheel, Powered Cog)
 
 * **_void_ SetInput(_float_ value=1)**  
 Sets input value of the cog for the duration of the frame, making it rotate. Default value 1 makes it rotate forwards with normal speed.
+
+### Crossbow
+
+* **_void_ Shoot()**  
+Shoots the crossbow.
+* **_int_ Ammo**  
+Amount of arrows remaining. Can be changed.
 
 ### Decoupler
 
@@ -232,6 +240,13 @@ Calling SetInput() or action() will interrupt this movement.
 
 * **_float_ GetAngle()**  
 Returns the angle of the joint.
+
+### Vacuum Block
+
+* **_void_ Toggle()**  
+Activates or deactivates the vacuum block.
+* **_bool_ Active**  
+Is vacuum block currently active. Can be set.
 
 ### Water Cannon
 
