@@ -127,7 +127,7 @@ Initializes and returns a Mark game object at the given position.
 
     ```python
     mousepointer_location = Besiege.GetRaycastHit()
-    mark = CreateMark(mousepointer_location)
+    mark = Besiege.CreateMark(mousepointer_location)
     ```
 
 * **_void_ ClearMarks()**  
