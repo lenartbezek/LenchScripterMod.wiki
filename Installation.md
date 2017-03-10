@@ -1,7 +1,9 @@
-Mod can be installed for API only use or full use.
+To install, place `LenchScripterMod.dll` in `.../Besiege_Data/Mods`.  
+You will need [Spaar's Mod Loader](https://github.com/spaar/besiege-modloader) to load it.  
+The mod will automatically download required assets and libraries.
 
-### Full installation
-Required file structure
+File structure:
+
 ```
 Mods
 │   SpaarModLoader.dll
@@ -13,8 +15,3 @@ Mods
             └───<auto downloaded>
 ```
 
-### API-only installation
-LenchScripterMod.dll needs to be in Mods folder and loaded by the mod loader. This way, it will continue to initialize Block handlers for use by other mods.
-
-### Use as a dependency
-When the mod is not loaded by the mod loader, Block handlers need to be initialized manually through the API at the start of the simulation.
