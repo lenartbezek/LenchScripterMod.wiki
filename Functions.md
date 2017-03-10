@@ -22,13 +22,6 @@ Returns time from the start of the simulation. Consistent with the in-game times
     t = Besiege.GetTime()
     ```
 
-* **_void_ UseRadians()**  
-Toggles all functions to return and take angles as Radians.
-
-* **_void_ UseDegrees()**  
-Toggles all functions to return and take angles as Degrees, as they do by default.
-
-
 ## Blocks
 * **_bool_ Exists(_string_ blockId)**  
 Used to check if the block exists is present in a physical form. Returns `False` for nonexisting, destroyed or intangible blocks.
