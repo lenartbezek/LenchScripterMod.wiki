@@ -109,11 +109,19 @@ Return the coordinates of the block in a vector.
     rocket_pos_x = rocket_pos_vector3.x
     ```
 
-* **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ EulerAngles**  
-Returns the Euler angles vector of the block. Values are returned in ranges 0-360 or 0-2*PI.
+* **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ Rotation**  
+Returns the Euler angles vector of the block in degrees.
 
     ```python
-    rotation = my_block.EulerAngles
+    rotation = my_block.Rotation
+    rotation_radians = my_block.RotationRad
+    ```
+
+* **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Quaternion.html)_ RotationQuaternion**  
+Returns the blocks rotation as a quaternion.
+
+    ```python
+    rotation = my_block.Quaternion
     ```
 
 * **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ Forward**  
@@ -137,10 +145,11 @@ Returns the velocity vector of the block's rigid body in units per second.
     ```
 
 * **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ AngularVelocity**  
-Returns the angular velocity vector of the block's rigid body in units per second.
+Returns the angular velocity vector of the block's rigid body in radians per second.
 
     ```python
     wheel_angular = wheel.AngularVelocity
+    wheel_angular_degrees = wheel.AngularVelocityDeg
     ```
 
 * **_float_ Mass**  
