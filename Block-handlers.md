@@ -152,6 +152,22 @@ Returns the angular velocity vector of the block's rigid body in radians per sec
     wheel_angular_degrees = wheel.AngularVelocityDeg
     ```
 
+* **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ InertiaTensor**  
+Returns the diagonal inertia tensor of mass relative to the center of mass.
+
+    ```python
+    wheel_it = wheel.InertiaTensor
+    ```
+
+* **_[UnityEngine.Vector3](http://docs.unity3d.com/ScriptReference/Vector3.html)_ InertiaTensorRotation**  
+Returns the rotation of the inertia tensor as Euler angles in degrees.
+
+    ```python
+    it = wheel.InertiaTensorRotation
+    it_radians = wheel.InertiaTensorRotationRad
+    it_quaternion = wheel.InertiaTensorRotationQuaternion
+    ```
+
 * **_float_ Mass**  
 Returns the mass of the block.
 
